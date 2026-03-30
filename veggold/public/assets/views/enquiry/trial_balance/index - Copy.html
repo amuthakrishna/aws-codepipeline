@@ -1,0 +1,116 @@
+<div ng-controller="trialBalanceReportCtrl as vm">
+	<section id="page-title">
+		<div class="row">
+			<div class="col-sm-6">
+				<h1 class="mainTitle" translate="form.module.trial_balance.TITLE">TRIAL BALANCE</h1>
+			</div>
+
+			<div class="col-sm-6">
+				<div class="pull-right">
+					<button type="button" class="btn btn-warning btn-squared" data-ng-click="vm.doFilter();">  
+						<i class="fa fa-search"></i> Search
+					</button>      
+
+					<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrint();"  ng-if="$root.super_admin || $root.menu_pages.report_trial_balance.print_allowed">
+						<i class="fa fa-print"></i>
+						Print
+					</button>
+					
+				</div>
+	      	</div>
+		</div>
+	</section>
+
+	<div class="container-fluid container-fullw bg-white">
+		<div class="row">
+			<div class="col-md-12">
+				<table class="table table-bordered table-hover" id="sample-table-4">
+					<thead>
+						<tr>
+							<th style="width:20%">Name</th>
+							<th style="width:10%" class="text-right">Opn. Wt</th>
+							<th style="width:10%" class="text-right">Dr. Wt</th>
+							<th style="width:10%" class="text-right">Cr. Wt</th>
+							<th style="width:10%" class="text-right">Cls. Wt</th>
+							<th style="width:10%" class="text-right">Opn. Amt</th>
+							<th style="width:10%" class="text-right">Dr. Amt</th>
+							<th style="width:10%" class="text-right">Cr. Amt</th>
+							<th style="width:10%" class="text-right">Cls. Amt</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';" hm-doubletap="rs.setActive == true  && vm.doEdit()">
+							<td style="width:20%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.name }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+
+							        <span class="text-overflow-dynamic-ellipsis" ng-if="rs.setActive == true">{{ rs.opening_weight  | customCrDrNumber }} </span> <!-- | customCrDrNumber  -->
+
+							    </div>
+							</td>
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.weight_dr }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.weight_cr }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.closing_weight | customCrDrNumber }}</span>
+							    </div>
+							</td>
+
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+
+							        <span class="text-overflow-dynamic-ellipsis" ng-if="rs.setActive == true">{{ rs.opening_amount | customCrDrNumber }} </span> <!-- | customCrDrNumber  -->
+
+							    </div>
+							</td>
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.amount_dr }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.amount_cr }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.closing_amount | customCrDrNumber }}</span>
+							    </div>
+							</td>
+
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right">
+					<ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </div>
+        </div>
+	</div>	
+</div>	

@@ -1,0 +1,256 @@
+<!-- Include the JS ReCaptcha API 
+<script src="//www.google.com/recaptcha/api.js?render=explicit&onload=vcRecaptchaApiLoaded" async defer></script> -->
+<div class="login-body">
+<!-- toaster directive -->
+<toaster-container toaster-options="{'position-class': 'toast-top-right', 'close-button':true}"></toaster-container>
+<!-- / toaster directive -->
+
+<!-- start: REGISTRATION -->
+<div ng-controller="registrationCtrl as reg">
+	<div class="row loginHeader">
+    	<div class="col-md-6">
+        	<div class="logo">
+				<img ng-src="{{app.layout.logo}}" alt="{{app.name}}" width="180"/>
+			</div>
+        </div>
+        <div class="col-md-6 text-right">        	
+        	<i class="fa fa-phone"></i> +353-21-2427470 &nbsp;&nbsp;&nbsp; <i class="fa fa-envelope-o"></i> support@imeddoc.ie
+        </div>
+    </div>
+	<div class="row">
+        <div class="main-login-reg">
+			<!-- start: REGISTER BOX -->
+			<div class="box-register" >
+				<form class="form-register" name="regForm">
+                	<div class="col-md-12">
+                    	<h4>Sign Up </h4>
+                    </div>    
+                    <div class="col-md-6">
+                    	<div class="col-md-12 no-padding">
+							<label>Enter your account details below:</label>
+                        </div>
+                        <div class="col-md-6" style="padding-left:0;margin:5px 0 10px 0;">
+                            <span class="input-icon">
+                                <input type="text" id="reg_practice_name" name="practice_name" class="form-control" data-ng-model="reg.practice_name" placeholder="Practice Name" autofocus>
+                                <!--<i class="fa fa-users"></i> -->
+                            </span>
+                            <span class="label label-danger" ng-if="reg.errors.practice_name">Practice Name is required</span>
+                        </div>    
+                        <div class="col-md-6" style="padding-right:0;margin:5px 0 10px 0;">
+                            <span class="input-icon">
+                            <input type="text" class="form-control" data-ng-model="reg.user_name" placeholder="User Name">
+                            <!--<i class="fa fa-user"></i> -->
+                            </span>
+                            <span class="label label-danger" ng-if="reg.errors.user_name">User Name is required</span>
+						</div>
+                        <div class="col-md-12 no-padding">
+							<span class="input-icon">
+								<input type="email" name="email" class="form-control" data-ng-model="reg.email" placeholder="Email">
+								<!--<i class="fa fa-envelope"></i> -->
+							</span>
+							<span class="label label-danger" ng-if="reg.errors.email">Email is required</span>
+							<span class="label label-danger" ng-show="regForm.email.$error.email">
+        						Not valid email!</span>							
+                        </div>
+						
+                        <div class="col-md-6" style="padding-left:0;margin:10px 0 10px 0;">
+                            <span class="input-icon">
+                                <input type="password" class="form-control" data-ng-model="reg.password" placeholder="Password" data-ng-blur="reg.checkPwdMatch()">
+                                <!--<i class="fa fa-lock"></i> -->
+                            </span>
+                            <span class="label label-danger" ng-if="reg.errors.password">Password is required</span>
+                        </div>
+                        <div class="col-md-6" style="padding-right:0;margin:10px 0 10px 0;">
+                            <span class="input-icon">
+                            <input type="password" class="form-control" data-ng-model="reg.confirm_password" placeholder="Confirm Password" data-ng-blur="reg.checkPwdMatch()">
+                                <!--<i class="fa fa-lock"></i> --></span>
+                            <span class="label label-danger" ng-if="reg.errors.confirm_password">Confirm Password is Required</span>
+                            <span class="label label-danger" ng-if="reg.password_match">Password does't match</span>
+                        </div>
+                            
+						<div class="col-md-12 no-padding">
+                        	
+						</div>
+                        <div class="col-md-12 no-padding">
+							<div class="form-group">
+								<div class="input-group">
+									<ui-select ng-model="reg.package.selected" theme="bootstrap">
+										<ui-select-match placeholder="Select Package...">
+											{{$select.selected.package_name}}
+										</ui-select-match>
+										<ui-select-choices repeat="rs in reg.packages | filter: $select.search">
+											<span ng-bind-html="rs.package_name | highlight: $select.search"></span>
+										</ui-select-choices>
+									</ui-select>
+									<span class="input-group-btn">
+										<button ng-click="reg.package.selected = undefined" class="btn btn-default border-none-reg">
+											<span class="glyphicon glyphicon-trash"></span>
+										</button> </span>
+								</div>
+								<span class="label label-danger" ng-if="reg.errors.package">Package is required</span>
+							</div>						
+
+							<div class="form-group">
+								<div class="input-group">
+									<ui-select ng-model="reg.language.selected" theme="bootstrap">
+										<ui-select-match placeholder="Select Language...">
+											{{$select.selected.language_name}}
+										</ui-select-match>
+										<ui-select-choices repeat="rs in reg.languages | filter: $select.search">
+											<span ng-bind-html="rs.language_name | highlight: $select.search"></span>
+										</ui-select-choices>
+									</ui-select>
+									<span class="input-group-btn">
+										<button ng-click="reg.language.selected = undefined" class="btn btn-default border-none-reg">
+											<span class="glyphicon glyphicon-trash"></span>
+										</button> </span>
+								</div>
+								<span class="label label-danger" ng-if="reg.errors.language">Language is required</span>
+							</div>						
+
+							<div class="form-group" >
+								<div class="input-group">
+									<ui-select ng-model="reg.speciality.selected" theme="bootstrap">
+										<ui-select-match placeholder="Select Speciality...">
+											{{$select.selected.name}}
+										</ui-select-match>
+										<ui-select-choices repeat="rs in reg.specialities | filter: $select.search">
+											<span ng-bind-html="rs.name | highlight: $select.search"></span>
+										</ui-select-choices>
+									</ui-select>
+									<span class="input-group-btn">
+										<button ng-click="reg.speciality.selected = undefined" class="btn btn-default border-none-reg">
+											<span class="glyphicon glyphicon-trash"></span>
+										</button> </span>
+								</div>
+								<span class="label label-danger" ng-if="reg.errors.speciality">Speciality is required</span>
+							</div>	
+                        </div>		
+
+                    	<div class="col-md-12 no-padding">
+							<label>Select your date format:</label>
+                        </div>
+                        <div class="col-md-6" style="padding-left:0;margin:5px 0 10px 0;">
+							<div class="kmm-radio kmm-radio-primary kmm-radio-inline no-padding">
+		                        <input type="radio" name="dd_mm_yyyy" id="dd_mm_yyyy" ng-value="1" ng-model="reg.date_format">
+		                        <label for="dd_mm_yyyy">DD/MM/YYYY</label>
+		                     </div>                        	
+                        </div>    
+                        <div class="col-md-6" style="padding-right:0;margin:5px 0 10px 0;">
+		                     <div class="kmm-radio kmm-radio-primary kmm-radio-inline no-padding">
+		                        <input type="radio" name="mm_dd_yyyy" id="mm_dd_yyyy" ng-value="2" ng-model="reg.date_format">
+		                        <label for="mm_dd_yyyy">MM/DD/YYYY</label>
+		                     </div>
+						</div>                        			
+					</div>
+
+                    <div class="col-md-6">
+						<label>Enter your personal details below:</label>
+						<div class="col-md-12 no-padding" style="margin:5px 0 0px 0">
+							<input type="text" class="form-control" placeholder="Full Name" data-ng-model="reg.full_name">
+							<span class="label label-danger" ng-if="reg.errors.full_name">Full Name is required</span>
+						</div>
+						<div class="col-md-12 no-padding" style="margin:5px 0 0px 0">
+							<input type="text" class="form-control" placeholder="Nick Name" data-ng-model="reg.nick_name">
+							<span class="label label-danger" ng-if="reg.errors.nick_name">Nick Name is required</span>
+						</div>
+						<div class="col-md-12 no-padding" style="margin:10px 0 0px 0" >
+							<input type="text" class="form-control" placeholder="Address 1" data-ng-model="reg.address1">
+						</div>
+						<div class="col-md-12 no-padding" style="margin:10px 0 0px 0" >
+							<input type="text" class="form-control" placeholder="Address 2" data-ng-model="reg.address2">
+						</div>
+						<div class="col-md-8" style="padding-left:0;margin-top:10px;">
+							<input type="text" class="form-control" placeholder="City/Town" data-ng-model="reg.address3">
+						</div>
+
+						<div class="col-md-4" style="padding-right:0;margin-top:10px;">
+							<input type="text" class="form-control" placeholder="Postal Code" data-ng-model="reg.postal_code">
+						</div>
+
+						<div class="col-md-12 no-padding" style="margin-top:10px;">
+							<div class="input-group">
+								<ui-select ng-model="reg.country.selected" theme="bootstrap">
+									<ui-select-match placeholder="Select Country...">
+										{{$select.selected.country_name}}
+									</ui-select-match>
+									<ui-select-choices repeat="rs in reg.countries | filter: $select.search">
+										<span ng-bind-html="rs.country_name | highlight: $select.search"></span>
+									</ui-select-choices>
+								</ui-select>
+								<span class="input-group-btn">
+									<button ng-click="reg.country.selected = undefined" class="btn btn-default border-none-reg">
+										<span class="glyphicon glyphicon-trash"></span>
+									</button> </span>
+							</div>
+							<span class="label label-danger" ng-if="reg.errors.country">Country is required</span>
+						</div>						
+
+						<div class="col-md-12 no-padding" style="margin-top:10px;">
+							<div class="input-group">
+								<ui-select ng-model="reg.timezone.selected" theme="bootstrap">
+									<ui-select-match placeholder="Select Timezone...">
+										{{$select.selected.name}}
+									</ui-select-match>
+									<ui-select-choices repeat="rs in reg.timezones | filter: $select.search">
+										<span ng-bind-html="rs.name | highlight: $select.search"></span>
+									</ui-select-choices>
+								</ui-select>
+								<span class="input-group-btn">
+									<button ng-click="reg.timezone.selected = undefined" class="btn btn-default border-none-reg">
+										<span class="glyphicon glyphicon-trash"></span>
+									</button> </span>
+							</div>
+							<span class="label label-danger" ng-if="reg.errors.timezone">Timezone is required</span>
+						</div>						
+						
+						<!--<div class="form-group">
+		                    <div class="kmm-checkbox kmm-checkbox-primary">
+		                        <input id="agree" class="styled" type="checkbox" ng-model="reg.agree">
+		                        <label for="agree">
+		                            I agree to <a ui-sref="login.terms_conditions" >Terms & Conditions </a>
+								</a>
+
+		                        </label>
+		                    </div>
+						</div>-->
+
+						<!-- GOODLE reCAPTCHA STYLE FOT FIT TO ALL COMPONENTS IT'S REDUCE THE SIZE -->
+						<!-- style="transform:scale(0.77);-webkit-transform:scale(0.77);transform-origin:0 0;-webkit-transform-origin:0 0;" -->
+						<div class="col-md-12 no-padding" style="margin-top:10px;">
+							<div vc-recaptcha key="reg.publicKey" theme="light" ></div>
+							<span class="label label-danger" ng-if="reg.errors.reCaptcha">reCAPTCHA is required</span>
+						</div>
+
+						<div class="col-md-12 no-padding" style="margin-top:10px;">
+							<button type="button" class="login-btn" ng-click="reg.signup()" >
+								Submit <i class="fa fa-arrow-circle-right"></i>
+							</button>
+						</div>
+
+						<!--<div class="form-actions">
+							<p>
+								Already have an account?
+								<a ui-sref="login.signin">
+									Log-in
+								</a>
+							</p>
+							<button type="button" class="btn btn-primary pull-right" data-ng-click="reg.signup()">
+								Submit <i class="fa fa-arrow-circle-right"></i>
+							</button>
+						</div>--> 
+                        </div>
+                        
+				</form>
+               
+				<!-- start: COPYRIGHT -->
+				<!-- end: COPYRIGHT -->
+
+
+			</div>
+			<!-- end: REGISTER BOX -->
+		</div>
+	</div>
+	<!-- end: REGISTRATION -->
+</div>
+</div>

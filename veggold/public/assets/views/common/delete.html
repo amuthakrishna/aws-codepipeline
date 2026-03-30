@@ -1,0 +1,23 @@
+<div class="modal-header">
+    <h4 class="modal-title"><span translate="form.prefix.DELETE">DELETE</span> {{ vm.formHeading }}</h4>
+</div>
+
+<div class="modal-body">
+    <div class="panel-body no-border">
+        <label class="text-bold" translate="form.common.DELETE_CONFIRMATION">
+            Are you sure you want to delete this record?
+        </label>
+    </div>
+</div>
+
+<div class="modal-footer">
+        <button type="button" class="btn btn-danger btn-sm" data-ng-click="vm.doDelete()">
+            <i class="fa fa-trash"></i>
+            <span class="text-bold" translate="form.buttons.DELETE">Delete</span>
+        </button>
+        
+        <button type="button" class="btn btn-warning btn-sm" data-ng-click="vm.doCancel()">
+            <i class="fa fa-times"></i>
+            <span class="text-bold" translate="form.buttons.CANCEL">Cancel</span>
+        </button>
+</div>

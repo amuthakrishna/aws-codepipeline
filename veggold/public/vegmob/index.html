@@ -1,0 +1,380 @@
+<html>
+<head lang="en" data-ng-app="veglite">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="bower_components/font-awesome/css/font-awesome.min.css">
+  
+  <script src="assets/js/lib/jquery.min.js"></script>
+  <script src="assets/js/lib/bootstrap.min.js"></script>
+  <!-- <script src="assets/js/lib/angular.min.js"></script> -->
+  
+
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+
+  </head>
+<body ng-controller="MainCtrl">
+
+  <!-- <script src="bower_components/angular/angular.min.js"></script> -->
+  <!-- <script src="bower_components/angular-ui-router/release/angular-ui-router.js"></script> -->
+  <!-- oclazyload -->
+  <!-- <script src="bower_components/oclazyload/dist/ocLazyLoad.min.js"></script>
+
+  <script src="assets/js/app/app.js"></script>
+  <script src="assets/js/app/main.js"></script>
+  <script src="assets/js/app/config.constant.js"></script>
+  <script src="assets/js/app/config.router.js"></script> -->
+
+<div class="container">
+
+  <!-- <div class="header">
+    <div class="col-xs-2">
+    </div>
+    <div class="col-xs-6 logo-header">
+      <label>Veg Lite Mobile</label>
+    </div>
+    <div class="col-xs-2 logo-header">
+      <label><i class="fa fa-search"></i></label>
+    </div>
+    <div class="col-xs-2 logo-header pull-right">
+      <label><i class="fa fa-ellipsis-v"></i></label>
+    </div>
+  </div>
+  <input type="checkbox" class="openSidebarMenu" id="openSidebarMenu">
+  <label for="openSidebarMenu" class="sidebarIconToggle">
+  <div class="spinner diagonal part-1"></div>
+  <div class="spinner horizontal"></div>
+  <div class="spinner diagonal part-2"></div>
+  </label>
+  <div id="sidebarMenu" class="bg-menu-color">
+    <ul class="sidebarMenuInner">
+      <li><a href="#"><i class="fa fa-user" aria-hidden="true"></i> Account</a></li>
+      <li><a href="#"><i class="fa fa-shopping-cart"></i> Cart</a></li>
+      <li><a href="#"><i class="fa fa-star"></i> Rate us</a></li>
+      <li><a href="#"><i class="fa fa-phone"></i> Contact us</a></li>
+    </ul>
+  </div>
+  <div id='center' class="main center">
+    <div class="mainInner"> -->
+      
+      <!-- Grid Page -->
+      <!-- <div class="row grid-layout">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+          
+          <div class="col-xs-5 col-sm-5">
+            <div class="col-xs-12 col-sm-12">
+              <div class="row grid-img">
+                <img src="assets\images\apple.png">
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-7 col-sm-7">
+            <div class="col-xs-12 col-sm-12">
+              <div class="row">
+                <label class="veg-prise-alise">₹ 100.00 / Kg</label>
+              </div>
+            </div>
+            <div class="col-xs-12 col-sm-12">
+              <div class="col-xs-5 col-sm-5">
+                <div class="row pull-right product-favicon">
+                  
+                </div>
+              </div>
+              <div class="col-xs-2 col-sm-2">
+                <div class="row pull-right product-favicon">
+                  <label><i class="fa fa-minus-circle"></i></label>
+                </div>
+              </div>
+              <div class="col-xs-3 col-sm-3">
+                <div class="row pull-right">
+                  <input type="text" name="" value="1" class="text-box-group">
+                </div>
+              </div>
+              <div class="col-xs-2 col-sm-2">
+                <div class="row pull-right product-favicon">
+                  <label><i class="fa fa-plus-circle"></i></label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-12 margin-top-m10">
+            <div class="col-xs-8 col-sm-8">
+              <div class="row pull-center">
+              <label class="veg-name">Apple</label>
+              <label class="veg-alise">(ஆப்பிள்)</label>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-4">
+              <button type="button" class="btn pull-left btn-color col-md-12 col-sm-12 col-xs-12" ng-click="vm.doSignIn()">
+              Add Cart
+              </button>
+            </div>
+          </div>
+        </div>
+        </div> -->
+      <!-- Grid Page -->
+      <!-- Grid Page -->
+      <!-- <div class="row grid-layout">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+          
+          <div class="col-xs-5 col-sm-5">
+            <div class="col-xs-12 col-sm-12">
+              <div class="row grid-img">
+                <img src="assets\images\orange.png">
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-7 col-sm-7">
+            <div class="col-xs-12 col-sm-12">
+              <div class="row">
+                <label class="veg-prise-alise">₹ 120.00 / Kg</label>
+              </div>
+            </div>
+            <div class="col-xs-12 col-sm-12">
+              <div class="col-xs-5 col-sm-5">
+                <div class="row pull-right product-favicon">
+                  
+                </div>
+              </div>
+              <div class="col-xs-2 col-sm-2">
+                <div class="row pull-right product-favicon">
+                  <label><i class="fa fa-minus-circle"></i></label>
+                </div>
+              </div>
+              <div class="col-xs-3 col-sm-3">
+                <div class="row pull-right">
+                  <input type="text" name="" value="1" class="text-box-group">
+                </div>
+              </div>
+              <div class="col-xs-2 col-sm-2">
+                <div class="row pull-right product-favicon">
+                  <label><i class="fa fa-plus-circle"></i></label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-12 margin-top-m10">
+            <div class="col-xs-8 col-sm-8">
+              <div class="row pull-center">
+              <label class="veg-name">Orange</label>
+              <label class="veg-alise">(ஆரஞ்சு)</label>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-4">
+              <button type="button" class="btn pull-left btn-color col-md-12 col-sm-12 col-xs-12" ng-click="vm.doSignIn()">
+              Add Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <!-- Grid Page -->
+      <!-- Grid Page -->
+      <!-- <div class="row grid-layout">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+          
+          <div class="col-xs-5 col-sm-5">
+            <div class="col-xs-12 col-sm-12">
+              <div class="row grid-img">
+                <img src="assets\images\pomegranate.png">
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-7 col-sm-7">
+            <div class="col-xs-12 col-sm-12">
+              <div class="row">
+                <label class="veg-prise-alise">₹ 80.00 / Kg</label>
+              </div>
+            </div>
+            <div class="col-xs-12 col-sm-12">
+              <div class="col-xs-5 col-sm-5">
+                <div class="row pull-right product-favicon">
+                  
+                </div>
+              </div>
+              <div class="col-xs-2 col-sm-2">
+                <div class="row pull-right product-favicon">
+                  <label><i class="fa fa-minus-circle"></i></label>
+                </div>
+              </div>
+              <div class="col-xs-3 col-sm-3">
+                <div class="row pull-right">
+                  <input type="text" name="" value="1" class="text-box-group">
+                </div>
+              </div>
+              <div class="col-xs-2 col-sm-2">
+                <div class="row pull-right product-favicon">
+                  <label><i class="fa fa-plus-circle"></i></label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-12 margin-top-m10">
+            <div class="col-xs-8 col-sm-8">
+              <div class="row pull-center">
+              <label class="veg-name">Pomegranate</label>
+              <label class="veg-alise">(மாதுளை)</label>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-4">
+              <button type="button" class="btn pull-left btn-color col-md-12 col-sm-12 col-xs-12" ng-click="vm.doSignIn()">
+              Add Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <!-- Grid Page -->
+      <!-- Grid Page -->
+      <!-- <div class="row grid-layout">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+          
+          <div class="col-xs-5 col-sm-5">
+            <div class="col-xs-12 col-sm-12">
+              <div class="row grid-img">
+                <img src="assets\images\grapes.png">
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-7 col-sm-7">
+            <div class="col-xs-12 col-sm-12">
+              <div class="row">
+                <label class="veg-prise-alise">₹ 90.00 / Kg</label>
+              </div>
+            </div>
+            <div class="col-xs-12 col-sm-12">
+              <div class="col-xs-5 col-sm-5">
+                <div class="row pull-right product-favicon">
+                  
+                </div>
+              </div>
+              <div class="col-xs-2 col-sm-2">
+                <div class="row pull-right product-favicon">
+                  <label><i class="fa fa-minus-circle"></i></label>
+                </div>
+              </div>
+              <div class="col-xs-3 col-sm-3">
+                <div class="row pull-right">
+                  <input type="text" name="" value="1" class="text-box-group">
+                </div>
+              </div>
+              <div class="col-xs-2 col-sm-2">
+                <div class="row pull-right product-favicon">
+                  <label><i class="fa fa-plus-circle"></i></label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xs-12 col-sm-12 margin-top-m10">
+            <div class="col-xs-8 col-sm-8">
+              <div class="row pull-center">
+              <label class="veg-name">Grapes</label>
+              <label class="veg-alise">(திராட்சை)</label>
+              </div>
+            </div>
+            <div class="col-xs-4 col-sm-4">
+              <button type="button" class="btn pull-left btn-color col-md-12 col-sm-12 col-xs-12" ng-click="vm.doSignIn()">
+              Add Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <!-- Grid Page -->
+
+   <!--  </div>
+  </div> -->
+
+
+
+
+
+
+<!-- start: LOGIN -->
+<div ng-controller="authAppCtrl as vm" class="auth-login">
+  <div class="row">
+    <div class="main-login col-xs-10 col-xs-offset-1 col-sm-6 col-sm-offset-3">
+      <!-- start: LOGIN BOX -->
+      <div class="box-login">
+        <div class="col-md-12 col-sm-12 col-xs-12">
+          <div class="logo">
+            <!-- <h3>Veg Lite</h3> -->
+          </div>
+        </div>
+
+
+
+        <form class="form-login">
+          <!-- <fieldset>
+            <legend>
+              Sign in to your account
+            </legend>
+            <p>
+              Please enter your credentials to log in.
+            </p> -->
+
+          <div class="col-xs-12 col-md-12 col-sm-12">
+
+            <div class="form-group">
+              <span class="input-icon input-icon-color">
+                <input type="text" class="form-control input_textbox" name="username" placeholder="Corporate Name" ng-model="vm.corporate_name" ng-keyup="$event.keyCode == 13 ? vm.doSignIn() : null" autofocus>
+                <i class="fa fa-users"></i> 
+              </span>
+              <!-- <span class="label label-danger" ng-if="vm.errors.corporate_name">Corporate name is required</span> -->
+            </div>  
+
+            <div class="form-group">
+              <span class="input-icon input-icon-color">
+                <input type="text" class="form-control input_textbox" name="username" placeholder="Username" ng-model="vm.user_name" ng-keyup="$event.keyCode == 13 ? vm.doSignIn() : null">
+                <i class="fa fa-user"></i> </span>
+                <!-- <span class="label label-danger" ng-if="vm.errors.user_name">User name is required</span> -->
+            </div>
+            <div class="form-group">
+              <div class="clearfix">
+                <label class="custom-checkbox">
+                  <input ng-model="vm.postData.rememberme" type="checkbox" class="custom-control-input" name="rememberme">
+                  <span class="checkmark"></span>
+                  Remember me
+                </label>
+            </div>
+          </div>
+            <div class="form-actions">
+              <button type="button" class="btn pull-right btn-color col-md-12 col-sm-12 col-xs-12" ng-click="vm.doSignIn()">
+                Login <i class="fa fa-arrow-circle-right"></i>
+              </button>
+            </div>
+          </div>
+          <!-- </fieldset> -->
+        </form>
+        <div class="form-group">
+          <label class="reg-skip"><a href="#">Register</a> / <a href="#">Skip</a></label>
+        </div>
+      </div>
+      <!-- end: LOGIN BOX -->
+
+      <!-- start: COPYRIGHT -->
+        <div class="copyright">
+          &copy; 2018 Veg Mob. All rights reserved.
+        </div>
+      <!-- end: COPYRIGHT -->
+    </div>
+  </div>
+</div>
+<!-- end: LOGIN -->
+
+
+
+
+
+
+
+
+
+
+</div>
+
+<!-- <div ui-view id="app" class="login_screen_bg" ng-class="{'app-mobile' : app.isMobile, 'app-navbar-fixed' : app.layout.isNavbarFixed, 'app-sidebar-fixed' : app.layout.isSidebarFixed, 'app-sidebar-closed':app.layout.isSidebarClosed, 'app-footer-fixed':app.layout.isFooterFixed}"></div> -->
+</body>
+</html>

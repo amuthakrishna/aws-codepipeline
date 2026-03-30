@@ -1,0 +1,101 @@
+<div class="modal-header">
+    <h3 class="modal-title" id="modal-title">{{vm.formTitle}}</h3>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" autocomplete="false" class="form-horizontal">
+    <!-- <div class="form-group form-group-margin">
+        <div class="col-sm-3 col-xs-3">
+            <div class="pull-left">
+                <label class="control-label">
+                    Weight
+                </label>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xs-6">
+            <div class="pull-left">
+                <input type="text" id="txtWeight" class="form-control text-right" valid-number-decimal2 ng-model="vm.postData.amount" maxlength="50" ng-blur="vm.doFormat()" ng-keypress="$event.keyCode == 13 ? vm.doAddWeightDetails() : false " autofocus>  
+            </div>        
+        </div>
+        <div class="col-sm-3 col-xs-3">
+            <div class="pull-right">    
+                <button class="form-control btn btn-primary" ng-click="vm.doAddWeightDetails()">Add</button>
+            </div>  
+        </div>
+    </div> -->
+
+    <div class="panel-body">
+            <div class="panel panel-white no-radius padding-10">
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <table class="table table-bordered table-hover margin-bottom-0 table-paddding-no">
+                            <!-- <thead>
+                                <tr>
+                                    <th style="width:20%" colspan="4">Weight</th>
+                                </tr>
+                            </thead> -->
+                            <tbody>
+                                <tr ng-repeat="rs in vm.recordList" ng-click="vm.setSelectedRow(rs)" data-ng-class="rs.bill_group_id === vm.idSelectedRow ? 'table-row-selected' : '';">
+                                    <td style="width:20%" colspan="4">
+                                        <div class="input-group col-sm-12 col-xs-12 close-icon-group">
+                                            <!-- <span class="input-group-btn" ng-show="open">
+                                                <button type="button" class="btn-primary-color" data-ng-click="vm.doRemoveDetailList($index)">X
+                                                <i class="fa fa-times-circle-o" style="font-size: 27px;"></i>
+                                                </button>
+                                            </span> -->
+                                           <!--  {{rs.bill_group_name}} -->
+                                        <input type="text" readonly class="form-control text-left ng-pristine ng-untouched ng-valid ng-valid-maxlength ng-not-empty form-control-bgnone" ng-model="rs.bill_group_name"  maxlength="12" ng-click="vm.selectBillGroup(rs.bill_group_id)"> 
+                                        
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <!-- <tfoot>
+                                <tr>   
+                                    <td class="text-right text-bold" style="width:28%; border-right: none;">
+                                       <label class="text-left total-label">Total No's</label>
+                                    </td>  
+                                    <td class="text-bold" style="width:20%;"> 
+                                        <label class="total-label">{{ vm.recordList.length }} / {{ vm.no }}</label>
+                                    </td>                                
+                                    <td class="text-right text-bold" style="border-right: none;">
+                                       <label class="text-left total-label">Total Weight</label>
+                                    </td>  
+                                    <td class="text-right text-bold"> 
+                                        <label class="text-right total-label">{{ vm.postData.total_amount }}</label>
+                                    </td>         
+                                </tr>
+                            </tfoot> -->                        
+                        </table>
+                    </div>            
+                </div>
+            </div>
+        </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-footer" style="border-color: #E8E8E8; padding: 10px 0px !important;">
+
+        <!-- <div class="col-sm-4">
+               <button ng-disabled="vm.currentPage == 0" ng-click="vm.currentPage=vm.currentPage-1">
+                    Previous
+                </button>
+                {{vm.currentPage+1}}/{{vm.numberOfPages()}}
+                <button ng-disabled="vm.currentPage >= vm.recordList.length/vm.pageSize - 1" ng-click="vm.currentPage=vm.currentPage+1">
+                Next
+                </button>
+        </div> -->
+    <!-- <div class="col-sm-7">
+        <div class="pull-left">
+            <ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+        </div>
+    </div> -->
+    <div class="col-sm-12">
+        <div class="pull-right">
+            <button class="btn btn-primary" type="button" ng-click="vm.doSave()" id="btnSave">Ok</button>
+            <!-- <button class="btn btn-warning" type="button" ng-click="vm.doCancel()">Cancel</button> -->
+        </div>
+    </div>
+

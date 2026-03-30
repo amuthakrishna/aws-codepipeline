@@ -1,0 +1,96 @@
+<div class="modal-header">
+    <h3 class="modal-title" id="modal-title">{{vm.formTitle}}</h3>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+		<form role="form" class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-3 control-label">
+                    Expenses
+                    <span class="symbol required"></span>
+                </label>
+
+                <div class="col-md-9">
+                    <div class="input-group">
+<!--                         <input type="text" class="form-control" data-ng-model="vm.postData.ledger_name" ng-disabled="true">
+
+
+                        <span class="input-group-btn">
+                            <button type="button" class="btn btn-primary btn-squared border-left-0" ng-click="vm.doShowLedgerList('PurchaseExpenses')" ng-disabled="vm.add_button_hide">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </span> -->
+                        <div id="scrollable-dropdown-menu">
+                            <input type="text" id="txtFarmerLedger" class="form-control"  typeahead-on-select="vm.doChangeExpenses()" ng-model="vm.postData.ledger" uib-typeahead=" ledger as ledger.name for ledger in vm.getLedger($viewValue,4)" typeahead-wait-ms ="500" typeahead-loading="loadingExpenses">                          
+                        </div> 
+                        <span class="input-group-btn" ng-if="$root.super_admin || $root.menu_pages.setting_ledger.insert_allowed">
+                            <button type="button" ng-click="vm.doAddModules('ledger')" class="btn btn-default btn-squared" ng-disabled="vm.add_button_hide">
+                                <span class="fa fa-plus"></span>
+                            </button>
+                        </span> 
+                    </div>
+                    <span class="label label-danger" ng-if="vm.postData.errors.ledger_name">Expenses is required</span>
+                </div>
+            </div>
+
+<!--             <div class="form-group">
+                <label style="padding-top:0px" class="col-sm-3 control-label">
+                   Add/Less
+                   <span class="symbol required"></span>
+                </label>
+
+                <div class="col-sm-2">
+                    <p class="input-group">
+                        <input type="radio" name="add_or_less" id="add" ng-value="1" ng-model="vm.postData.add_or_less">
+                        <label for="add">Add </label>
+                    </p>
+                </div>
+                
+                <div class="col-sm-2">
+                    <p class="input-group">
+                        <input type="radio" name="add_or_less" id="less" ng-value="2" ng-model="vm.postData.add_or_less">
+                        <label for="less">Less</label>
+                    </p>
+                </div>
+            </div> -->
+
+            <div class="form-group" >
+                <label class="col-sm-3 control-label">
+                   Exp/Bag
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-3">
+                    <input type="text" class="form-control text-right" ng-model="vm.postData.exp_bags" maxlength="10" valid-number-decimal0 select-on-click currency-input ng-blur="vm.doFormat()">
+                     <span class="label label-danger" ng-if="vm.postData.errors.exp_bags">Exp Bag is required</span>
+                </div>     
+
+                <label class="col-sm-3 control-label">
+                    No Of Bag(s)
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-3">
+                    <input type="text" class="form-control text-right" ng-model="vm.postData.no_of_bags" maxlength="10" valid-number-decimal0 select-on-click currency-input ng-blur="vm.doFormat()">
+                     <span class="label label-danger" ng-if="vm.postData.errors.no_of_bags">No Of Bag is required</span>
+                </div>                             
+            </div>  
+
+            <div class="form-group" >
+                <label class="col-sm-3 control-label">
+                    Amount
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-9">
+                    <input type="text" class="form-control text-right" ng-model="vm.postData.amount" maxlength="10" valid-number-decimal2 select-on-click currency-input ng-blur="vm.doFormat()">
+                     <span class="label label-danger" ng-if="vm.postData.errors.amount">Amount is required</span>
+                </div>                 
+           </div>   
+ 
+        </form>
+    </div>	
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-default" type="button" ng-click="vm.doSave()" id="btnSave">OK</button>
+    <button class="btn btn-default" type="button" ng-click="vm.doCancel()">Cancel</button>
+</div>

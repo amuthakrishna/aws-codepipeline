@@ -1,0 +1,68 @@
+<toaster-container toaster-options="{'position-class': 'toast-top-right', 'close-button':true}"></toaster-container>
+
+<!-- start: LOGIN -->
+<div ng-controller="authAppCtrl as vm">
+	<div class="row">
+		<div class="main-login col-xs-10 col-xs-offset-1 col-sm-6 col-sm-offset-3 col-md-3 col-md-offset-5">
+			<!-- start: LOGIN BOX -->
+			<div class="box-login">
+				<div class="col-md-12 col-sm-12 col-xs-12">
+					<div class="logo">
+						<!-- <h3>Iami</h3> -->
+					</div>
+				</div>
+
+
+
+				<form class="form-login">
+					<!-- <fieldset>
+						<legend>
+							Sign in to your account
+						</legend>
+						<p>
+							Please enter your credentials to log in.
+						</p> -->
+
+					<div class="col-xs-12 col-md-12 col-sm-12">
+
+						<div class="form-group">
+							<span class="input-icon input-icon-color">
+								<input type="text" class="form-control input_textbox" name="username" placeholder="Corporate Name" ng-model="vm.corporate_name" ng-keyup="$event.keyCode == 13 ? vm.doSignIn() : null" autofocus>
+								<i class="fa fa-users"></i> 
+							</span>
+							<span class="label label-danger" ng-if="vm.errors.corporate_name">Corporate name is required</span>
+						</div>	
+
+						<div class="form-group">
+							<span class="input-icon input-icon-color">
+								<input type="text" class="form-control input_textbox" name="username" placeholder="Username" ng-model="vm.user_name" ng-keyup="$event.keyCode == 13 ? vm.doSignIn() : null">
+								<i class="fa fa-user"></i> </span>
+								<span class="label label-danger" ng-if="vm.errors.user_name">User name is required</span>
+						</div>
+						<div class="form-group">
+							<span class="input-icon input-icon-color">
+								<input type="password" class="form-control password input_textbox" name="password" placeholder="Password" ng-model="vm.password" ng-keyup="$event.keyCode == 13 ? vm.doSignIn() : null">
+								<i class="fa fa-lock"></i>
+							</span>
+							<span class="label label-danger" ng-if="vm.errors.password">Password is required</span>
+						</div>
+						<div class="form-actions">
+							<button type="button" class="btn pull-right btn-color col-md-12 col-sm-12 col-xs-12" ng-click="vm.doSignIn()">
+								Login <i class="fa fa-arrow-circle-right"></i>
+							</button>
+						</div>
+					</div>
+					<!-- </fieldset> -->
+				</form>
+			</div>
+			<!-- end: LOGIN BOX -->
+
+			<!-- start: COPYRIGHT -->
+				<div class="copyright">
+					&copy; {{app.year}} {{ app.author }}. All rights reserved.
+				</div>
+			<!-- end: COPYRIGHT -->
+		</div>
+	</div>
+</div>
+<!-- end: LOGIN -->

@@ -1,0 +1,194 @@
+<div ng-controller="trialBalanceSummaryReportCtrl as vm">
+	<section id="page-title">
+		<div class="row">
+			<div class="col-sm-4">
+				<h1 class="mainTitle" translate="form.module.trial_balance.TITLE_SUMMARY">TRIAL BALANCE SUMMARY</h1>
+			</div>
+
+			<div class="col-sm-4">
+				<h1>{{vm.date_header}}</h1>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="pull-right">
+					<button type="button" class="btn btn-warning btn-squared" data-ng-click="vm.doFilter();">  
+						<i class="fa fa-search"></i> Search
+					</button>      
+
+					<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrint();"  ng-if="$root.super_admin || $root.menu_pages.report_trial_balance.print_allowed">
+						<i class="fa fa-print"></i>
+						Print
+					</button>
+
+					<button type="button" class="btn btn-primary btn-squared"  data-ng-click="vm.doDetail();">
+						<i class="fa fa-list-alt"></i>
+						Detail
+					</button>
+
+					<button type="button" class="btn btn-success btn-squared"  data-ng-click="vm.doBack();">
+						<i class="fa fa-arrow-left"></i>
+						Back
+					</button>
+					
+				</div>
+	      	</div>
+		</div>
+	</section>
+
+	<div class="container-fluid container-fullw bg-white">
+		<div class="row">
+			<div class="col-md-12">
+				<table class="table table-bordered table-hover" id="sample-table-4">
+					<thead>
+						<tr class="text-bold">
+                            <td colspan="3">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.ledger_name }}</span>
+							    </div>
+                            </td>	
+                            <td class="text-right">
+                            	Opening
+                            </td>		
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.opening_values.total_weight_cr }}</span>
+							    </div>
+							</td>
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.opening_values.total_weight_dr }}</span>
+							    </div>
+							</td>
+
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.opening_values.total_amount_cr }}</span>
+							    </div>
+							</td>
+
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.opening_values.total_amount_dr }}</span>
+							    </div>
+							</td>		                            
+						</tr>
+
+						<tr>
+							<th style="width:5%">#</th>
+							<th style="width:10%">Date</th>
+							<th style="width:15%">Transaction</th>
+							<th style="width:10%">No</th>
+							<th style="width:15%" class="text-right">Cr. Wt</th>
+							<th style="width:15%" class="text-right">Dr. Wt</th>
+							<th style="width:15%" class="text-right">Cr. Amt</th>
+							<th style="width:15%" class="text-right">Dr. Amt</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';" hm-doubletap="rs.setActive == true  && vm.doEdit()">
+
+							<td style="width:5%">
+								<div class="text-overflow-dynamic-container">
+
+									<span class="text-overflow-dynamic-ellipsis" ng-if="rs.setActive == true">{{ (vm.NumberOfRows * (vm.CurrentPageNumber-1)) + $index+1 }}</span>
+									<span class="text-overflow-dynamic-ellipsis" ng-if="rs.setActive == false"></span>									
+							    </div>
+							</td>
+
+							<td style="width:10%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.transaction_date }}</span>
+							    </div>
+							</td>
+
+							<td style="width:15%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.transaction_type }}</span>
+							    </div>
+							</td>
+
+							<td style="width:10%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.transaction_id }}</span>
+							    </div>
+							</td>
+
+							<td style="width:15%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.weight_cr }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:15%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.weight_dr }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:15%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.amount_cr }}</span>
+							    </div>
+							</td>
+
+
+ 							<td style="width:15%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.amount_dr }}</span>
+							    </div>
+							</td>														
+
+						</tr>
+					</tbody>
+
+                   	<tfoot>
+						<tr class="text-bold">
+                            <td class="text-right" colspan="4">
+                            	Closing
+                            </td>		
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.closing_values.total_weight_cr }}</span>
+							    </div>
+							</td>
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.closing_values.total_weight_dr }}</span>
+							    </div>
+							</td>
+
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.closing_values.total_amount_cr }}</span>
+							    </div>
+							</td>
+
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.closing_values.total_amount_dr }}</span>
+							    </div>
+							</td>		                            
+						</tr>
+                   	</tfoot>
+
+				</table>
+			</div>
+		</div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right">
+					<ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </div>
+        </div>
+	</div>	
+</div>	

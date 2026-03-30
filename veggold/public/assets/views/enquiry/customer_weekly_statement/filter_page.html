@@ -1,0 +1,82 @@
+
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-title">{{vm.formTitle}}</h4>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-4 control-label">
+                    Date
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                    <input type="text" class="form-control" uib-datepicker-popup="{{vm.format}}" ng-model="vm.postData.date_from" is-open="inputopened_fromdate" ng-init="inputopened_fromdate = false" ng-click="inputopened_fromdate = !inputopened_fromdate" datepicker-options="vm.datepickerOptions" close-text="Close" />       
+                </div>
+                <span class="label label-danger" ng-if="vm.postData.errors.date_from">Date is required</span>
+            </div>
+
+            <div class="form-group"  ng-if="$root.agent ==0">
+                <label class="col-sm-4 control-label">
+                    Customer
+                </label>
+
+                <div class="col-sm-4">
+                    <div class="input-group">
+                        <div id="scrollable-dropdown-menu">
+                            <input type="text" class="form-control" placeholder="Select in the list" ng-model="vm.postData.customer_ledger" uib-typeahead="ledger as ledger.name for ledger in vm.getLedger($viewValue,3)" typeahead-wait-ms ="500" typeahead-loading="loadingCustomers">
+
+                        </div> 
+                         
+                        <div class="input-group-btn search-result" ng-if="loadingCustomers">
+                            <i class="fa fa-refresh fa-spin"></i> loading..
+                        </div>
+                         <div class="input-group-btn search-result" ng-if="vm.noCustomers && vm.postData.customer_ledger.length >=2 ">
+                          <!-- <i class="glyphicon glyphicon-remove"></i> --> No results..
+                        </div>
+                        <span class="input-group-btn">
+                            <button ng-click="vm.postData.customer_ledger = undefined" class="btn btn-default btn-squared">
+                                <span class="fa fa-times"></span>
+                            </button>                         
+                        </span>  
+                    </div>      
+                </div>              
+            </div>
+
+            <div class="form-group"  ng-if="$root.agent ==1">
+                <label class="col-sm-4 control-label">
+                    Agent
+                </label>
+
+                <div class="col-sm-4">
+                    <div class="input-group">
+                        <div id="scrollable-dropdown-menu">
+                            <input type="text" class="form-control" placeholder="Select in the list" ng-model="vm.postData.customer_ledger" uib-typeahead="ledger as ledger.name for ledger in vm.getLedger($viewValue,10)" typeahead-wait-ms ="500" typeahead-loading="loadingAgents">
+
+                        </div> 
+                         
+                        <div class="input-group-btn search-result" ng-if="loadingCustomers">
+                            <i class="fa fa-refresh fa-spin"></i> loading..
+                        </div>
+                         <div class="input-group-btn search-result" ng-if="vm.noAgents && vm.postData.customer_ledger.length >=2 ">
+                          <!-- <i class="glyphicon glyphicon-remove"></i> --> No results..
+                        </div>
+                        <span class="input-group-btn">
+                            <button ng-click="vm.postData.customer_ledger = undefined" class="btn btn-default btn-squared">
+                                <span class="fa fa-times"></span>
+                            </button>                         
+                        </span>  
+                    </div>      
+                </div>              
+            </div>
+        </form>            
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-success pull-left" type="button" ng-click="vm.doReset()"><i class="fa fa-refresh"></i> Reset</button>
+
+    <button class="btn btn-primary" type="button" ng-click="vm.doSearch()"><i class="fa fa-search"></i> Search</button>
+    <button class="btn btn-warning" type="button" ng-click="vm.doCancel()"><i class="fa fa-times"></i> Cancel</button>
+</div>

@@ -1,0 +1,116 @@
+<div class="modal-header">
+    <h3 class="modal-title" id="modal-title">{{vm.formTitle}} <span ng-if="vm.postData.id > 0"> # {{ vm.postData.id }}</span></h3>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" class="form-horizontal">
+
+            <div class="form-group">
+               <label class="col-sm-2 control-label">
+                    Item
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                    <div class="input-group">
+                        <ui-select   id="txtItem" ng-model="vm.postData.item" theme="bootstrap" ng-change="vm.doChangeItem()">
+                            <ui-select-match placeholder="Select in the list...">
+                                {{$select.selected.name}}
+                            </ui-select-match>
+                            <ui-select-choices repeat="rs in vm.items | filter: $select.search">
+                                <div ng-bind-html="rs.name | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select> 
+                        <span class="input-group-btn" ng-if="$root.super_admin || $root.menu_pages.setting_item.insert_allowed">
+                            <button tabindex="-1" type="button" ng-click="vm.AddNewModule('item')" class="btn btn-default">
+                                <span class="fa fa-plus"></span>
+                            </button>  
+                        </span>
+                    </div> 
+                    <span class="label label-danger" ng-if="vm.postData.errors.item">Item is required</span>
+                </div>
+
+                 <label class="col-sm-2 control-label">
+                    Unit
+                </label>
+                <div class="col-sm-4">
+                    <input type="text" class="form-control" data-ng-model="vm.postData.unit" ng-disabled="true"> 
+                    <input type="hidden" class="form-control" data-ng-model="vm.postData.unit_id" ng-disabled="true">           
+                </div>
+            </div>
+            
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    No's
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                        <input type="text"  class="form-control text-right" ng-model="vm.postData.no" valid-number-decimal0 select-on-click maxlength="12" ng-blur="vm.doFormat()">
+                        <span class="label label-danger" ng-if="vm.postData.errors.no">No's is required</span>
+                </div>
+
+                <label class="col-sm-2 control-label">
+                    Weight
+                      <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                        <input type="text" class="form-control text-right" ng-model="vm.postData.weight" select-on-click maxlength="12"  valid-number-decimal3 ng-blur="vm.doFormat()">
+                        <span class="label label-danger" ng-if="vm.postData.errors.weight">Weight is required</span>
+                </div>
+
+                <!-- div class="col-sm-4">
+                    <div class="input-group">
+                        <input type="text" class="form-control text-right" ng-model="vm.postData.qty" maxlength="12" valid-number-decimal2 ng-blur="vm.doFormat()" ng-disabled="true"> 
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-secondary" ng-click="vm.doCal()">
+                                <i class="fa fa-balance-scale"></i>
+                                </button>
+                            </span>
+                    </div>
+                </div> -->
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                   Vilasam
+                      <span class="symbol required" ng-if="vm.bill_type ==1"></span>
+                </label>
+                <div class="col-sm-4">
+                        <input type="text" class="form-control" ng-disabled="vm.consignment_type ==false || vm.postData.id >0" ng-model="vm.postData.vilasam">
+                        <span class="label label-danger" ng-if="vm.postData.errors.vilasam">Vilasam is required</span>
+                </div>
+
+                <label class="col-sm-2 control-label">
+                   Qty
+                     <span class="symbol required"  ng-if="vm.enable_qty_rate == true"></span>
+                </label>
+                <div class="col-sm-4">
+                    <input type="text" class="form-control text-right" ng-disabled="vm.enable_qty_rate == false" ng-model="vm.postData.qty" maxlength="12"   valid-number-decimal2 ng-blur="vm.doFormat()">
+                    <span class="label label-danger" ng-if="vm.postData.errors.qty">Qty is required</span>
+                </div>
+            </div>
+            <div class="form-group">
+                 <label class="col-sm-2 control-label">
+                    Rate
+                    <!-- <span class="symbol required"></span> -->
+                </label>
+                <div class="col-sm-4">
+                    <input type="text" id="txtRate" class="form-control text-right" ng-disabled="vm.enable_qty_rate == false" ng-model="vm.postData.rate" select-on-click maxlength="12" valid-number-decimal2 ng-blur="vm.doFormat()">
+                    <span class="label label-danger" ng-if="vm.postData.errors.rate">Rate is required</span>
+                </div>
+                <label class="col-sm-2 control-label">
+                    Total
+                </label>
+                <div class="col-sm-4">
+                    <input type="text" class="form-control text-right" ng-model="vm.postData.total" maxlength="12" ng-disabled="true" valid-number-decimal2 ng-blur="vm.doFormat()">
+                </div>
+            </div>
+        </form>            
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary buttonfocus" type="button" ng-click="vm.doSave()" ng-if="vm.view_mode">Save</button>
+    <button class="btn btn-warning buttonfocus" type="button" ng-click="vm.doCancel()">Close</button>
+</div>

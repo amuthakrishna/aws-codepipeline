@@ -1,0 +1,122 @@
+
+<div class="modal-header">
+    <div class="col-sm-11">
+         <h3 class="modal-title" id="modal-title">{{vm.formTitle}}</h3>
+    </div>
+     <div class="col-sm-1 no-padding">
+        <div class="pull-right">  
+             <button  type="button" ng-click="vm.doCancel()" class="btn btn-warning" ng-keydown="($event.key == 'Escape') && vm.doCancel()">
+                 <i class="fa fa-times"></i>
+            </button>  
+        </div>
+    </div>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <label>
+                       Item Name
+                        <span class="symbol required"></span>
+                    </label>
+                    <input type="text" class="form-control" ng-model="vm.postData.name" maxlength="50" autofocus>
+                    <span class="label label-danger" ng-if="vm.errors.name">Name is required</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>
+                        Regional Name
+                        <span class="symbol required"></span>
+                    </label>
+		      <div class="input-group col-md-12">
+                        <!-- <input type="text" class="inputhelp" ng-keydown ="vm.toggleKBMode($event)" ng-keypress="vm.setRegionalLanguage($event);"; ng-model="vm.postData.regional_name" maxlength="50"> -->
+
+                        <input type="text" class="inputhelp custom-font" ng-model="vm.postData.regional_name" maxlength="50">
+
+	                 <a class="glyphicon glyphicon-question-sign align-middle" title="உதவி" href="keymap.html" target="_blank"> </a>
+		      </div>
+                        <span class="label label-danger" ng-if="vm.errors.regional_name">Regional name is required</span>
+
+                </div>
+            </div>
+        </div>            
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label>
+                        Unit
+                    </label>
+
+                    <ui-select ng-model="vm.postData.unit" theme="bootstrap">
+                        <ui-select-match placeholder="Select in the list...">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="rs in vm.units | filter: $select.search">
+                            <div ng-bind-html="rs.name | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>          
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+                    <div class="form-group">
+                        <label>
+                            Rate
+                        </label>
+
+                        <input type="text" class="form-control text-right" ng-model="vm.postData.rate" maxlength="12" valid-number-decimal2 select-on-click ng-blur="vm.doFormat()">
+                    </div>
+                </div>
+
+        </div>     
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label>
+                        Opening Stock
+                    </label>
+
+                    <input type="text" class="form-control text-right" ng-model="vm.postData.opening_qty" maxlength="12" valid-number-decimal2 select-on-click ng-blur="vm.doFormat()">
+                </div>
+            </div>
+
+          <label class="col-md-6 control-label margin-top-30">
+            <input id="check_half_or_full" type="checkbox" data-ng-model="vm.postData.check_half_or_full" ng-true-value="1" ng-false-value="0">
+            <label for="check_half_or_full">
+                 Check for Half / Full
+            </label>
+         </label>
+        </div>
+        <div class="row" ng-if="vm.postData.unit.id ==1">
+            <label class="col-md-6 control-label  margin-top-30">
+                <input id="standard_weight" type="checkbox" data-ng-model="vm.postData.standard_weight" ng-true-value="1" ng-false-value="0">
+                <label for="standard_weight">
+                     Standard Weight
+                </label>
+            </label>
+            <div class="col-sm-6" ng-if="vm.postData.standard_weight ==1">
+                <div class="form-group">
+                    <label>
+                       Weight
+                        <span class="symbol required"></span>
+                    </label>
+
+                    <input type="text" class="form-control text-right" ng-model="vm.postData.weight" maxlength="12" valid-number-decimal2 select-on-click ng-blur="vm.doFormat()">
+                     <span class="label label-danger" ng-if="vm.errors.weight">Weight is required</span>
+                </div>
+            </div>
+        </div>
+   </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary buttonfocus" type="button" ng-click="vm.doSave()" ng-if="vm.button">Save</button>
+    <button class="btn btn-warning buttonfocus" type="button" ng-click="vm.doCancel()">Close</button>
+</div>

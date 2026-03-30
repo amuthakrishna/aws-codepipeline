@@ -1,0 +1,166 @@
+<div ng-controller="consignmentInvoiceCtrl as vm">
+	<section id="page-title">
+		<div class="row">
+			<div class="col-sm-6">
+				<h1 class="mainTitle" ng-if="vm.farmer_bulk_print==0" translate="form.module.consignment_invoice.TITLE">Customer Bill</h1>
+				<h1 class="mainTitle" ng-if="vm.farmer_bulk_print==1" translate="form.module.consignment_invoice.TITLE_ENQUIRY_PRINT">Farmer Bulk print</h1>
+			</div>
+
+			<div class="col-sm-6">
+				<div class="pull-right">
+
+						<button type="button" class="btn btn-warning btn-squared" data-ng-click="vm.doFilter();" ng-if="$root.super_admin || $root.menu_pages.transaction_consignment_invoice.find_allowed">  
+							<i class="fa fa-search"></i> Search
+						</button>
+						
+						<button type="button" class="btn btn-primary btn-squared" data-ng-click="vm.doCreate();" ng-if="($root.super_admin || $root.menu_pages.transaction_consignment_invoice.insert_allowed) && vm.farmer_bulk_print==0">    
+							<i class="fa fa-plus"></i>
+							Add 
+						</button>      
+
+						<button type="button" class="btn btn-success btn-squared"  data-ng-click="vm.doEdit(1);" ng-if="($root.super_admin || $root.menu_pages.transaction_consignment_invoice.update_allowed) && vm.farmer_bulk_print==0">
+							<i class="fa fa-edit"></i>
+							Edit 
+						</button>      
+
+						<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrintOption($root.customer_bill_include_bag_weight);" ng-if="($root.super_admin || $root.menu_pages.transaction_consignment_invoice.print_allowed) && vm.farmer_bulk_print==0">
+							<i class="fa fa-print"></i>
+							Print
+						</button>
+						<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrintOption($root.customer_bill_include_bag_weight,1)" ng-if="vm.farmer_bulk_print==1">
+							<i class="fa fa-print"></i>
+							Bulk Print
+						</button>
+ 
+						<div class="btn-group" uib-dropdown is-open="status.isopen" ng-if="($root.super_admin || $root.menu_pages.transaction_consignment_invoice.bulk_print_allowed || $root.menu_pages.transaction_consignment_invoice.delete_allowed) && vm.farmer_bulk_print==0">
+							<button type="button" class="btn btn-warning btn-squared uib-dropdown-toggle" uib-dropdown-toggle ng-disabled="disabled">
+								<span class="caret"></span>
+							</button>
+							<ul class="dropdown-menu dropdown-menu-right" role="menu">
+								<!-- <li ng-if="$root.super_admin || $root.menu_pages.transaction_customer_bill.bulk_print_allowed">
+									<a href="#" data-ng-click="vm.doPrintOption($root.customer_bill_include_bag_weight,1)">
+										Bulk Print
+									</a>
+								</li> -->
+
+								<li ng-if="$root.super_admin || $root.menu_pages.transaction_consignment_invoice.delete_allowed">
+									<a href="#" data-ng-click="vm.doDelete()">
+										Delete
+									</a>
+								</li>
+							</ul>
+						</div>
+				</div>
+	      		<div class="clearfix"></div>		
+	      	</div>
+
+		</div>
+	</section>
+
+	<div class="container-fluid container-fullw bg-white">
+		<div class="row">
+			<div class="col-md-12">
+				<table class="table table-bordered table-hover" id="sample-table-4">
+					<thead>
+						<tr>
+							<th style="width:10%" class="text-center"><input type="checkbox" id="select_all" ng-true-value="1" ng-false-value="0" ng-model="vm.selectall" ng-change="vm.selectAll(vm.selectall);"></th>
+							<th style="width:10%" title="Consignment No">No</th>
+							<th style="width:15%">Date</th>
+							<th style="width:35%">Farmer / Supplier</th>
+							<th style="width:20%">Place</th>
+							<th style="width:20%" class="text-right">Nett Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';" hm-doubletap="rs.setActive == true && ( $root.super_admin || $root.menu_pages.transaction_consignment_invoice.view_allowed) && vm.doEdit(0)">
+							
+							<td style="width:10%">
+								<div class="text-center">	
+        							<input type="checkbox" id="select_farmer" ng-true-value="1" ng-false-value="0" ng-model="rs.select_farmer" ng-change="vm.selectRecord(rs,rs.id);" ng-if="rs.setActive">
+                                        <label for="select_farmer"></label>
+        					    </div>
+							</td>
+
+							<td style="width:10%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.consignment_invoice_id }}</span>
+							    </div>
+							</td>
+				
+							<td style="width:15%">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.consignment_date | date:'dd/MM/yyyy' }}</span>
+							    </div>
+							</td>
+
+							<td style="width:35%">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.farmer_name }}</span>
+							    </div>
+							</td>
+
+							<td style="width:20%">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.place }}</span>
+							    </div>
+							</td>
+
+							<td style="width:20%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.nett_amount }}</span>
+							    </div>
+							</td>
+						</tr>
+					</tbody>					
+				</table>
+			</div>
+		</div>
+
+        <div class="row">
+        	<div class="col-sm-6 no-padding padding-top-7">
+                <form>
+                    <div class="row no-padding no-margin">
+                        <div class="col-xs-4 no-padding-left">
+                            
+                            <ui-select ng-model="vm.searchList" theme="bootstrap">
+                                <ui-select-match placeholder="Search Field...">
+                                    {{$select.selected.name}}
+                                </ui-select-match>
+                                <ui-select-choices repeat="rs in vm.rsSearchByField | filter: $select.search" position="up">
+                                    <span ng-bind-html="rs.name | highlight: $select.search"></span>
+                                </ui-select-choices>
+                            </ui-select>
+
+                        </div>
+
+                        <div class="col-xs-4 no-padding">
+                            <div class="input-group">
+                                <input type="text" id="txtSearch" class="form-control" placeholder="Search Criteria..."; ng-model="vm.search" ng-keyup="$event.keyCode == 13 ? vm.doSearch() : null" autofocus>
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default" ng-click="vm.doSearch()"><i class="fa fa-search"></i></button>
+                                    <button type="button" class="btn btn-default" ng-click="vm.doRefresh()"><i class="fa fa-refresh"></i></button>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-4 padding-left padding-top-7">
+                            <div class="form-group">
+                                <input type="checkbox" id="select_overall" ng-true-value="1" ng-false-value="0" ng-model="vm.selectoverall" ng-change="vm.selectoverAll(vm.selectoverall);">
+                                <label for="select_overall" class="padding-left">Select All</label>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            </div>            
+
+            <div class="col-sm-6 col-xs-12 padding-top-7 padding-pull-right-5">
+            	<div class="col-xs-12">
+	                <div class="pull-right">
+	                    <ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+	                </div>
+	            </div>
+            </div>
+        </div>
+	</div>	
+</div>	

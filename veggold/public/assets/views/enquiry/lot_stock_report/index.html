@@ -1,0 +1,96 @@
+<div ng-controller="lotStockReportCtrl as vm">
+	<section id="page-title">
+		<div class="row">
+			<div class="col-sm-6">
+				<h1 class="mainTitle" translate="form.module.lot_stock_report.TITLE" >STOCK REPORT</h1>
+			</div>
+
+			<div class="col-sm-6">
+				<div class="pull-right">
+					<button type="button" class="btn btn-warning btn-squared" data-ng-click="vm.doFilter();">  
+						<i class="fa fa-search"></i> Search
+					</button>      
+
+					<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrint();"  ng-if="$root.super_admin || $root.menu_pages.enquiry_lot_stock_report.print_allowed">
+						<i class="fa fa-print"></i>
+						Print
+					</button>
+					<button type="button"  class="btn btn-primary btn-squared"  data-ng-click="vm.doExport();"  ng-if="$root.super_admin || $root.menu_pages.enquiry_lot_stock_report.excel_allowed">
+						<i class="fa fa-file-excel-o"></i>
+						Excel
+					</button>
+					
+				</div>
+	      	</div>
+		</div>
+	</section>
+
+	<div class="container-fluid container-fullw bg-white">
+		<div class="row">
+			<div class="col-md-12">
+				<table class="table table-bordered table-hover" id="sample-table-4">
+					<thead>
+						<tr>
+							<th style="width:30%">Item Name</th>
+							<th style="width:15%">Vilasam</th>
+							<th style="width:12%" class="text-right">Opn. qty</th>
+							<th style="width:12%" class="text-right">Received qty </th>
+							<th style="width:12%" class="text-right">Issued qty</th>
+							<th style="width:12%" class="text-right">Cls. qty</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';" hm-doubletap="rs.setActive == true  && vm.doEdit()">
+							<td style="width:30%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.item_name }}</span>
+							    </div>
+							</td>
+
+							<td style="width:15%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.vilasam }}</span>
+							    </div>
+							</td>
+
+
+ 							<td style="width:12%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.opening_lot_qty }} </span>
+							    </div>
+							</td>
+
+ 							<td style="width:12%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.received_lot_qty }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:12%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.issued_lot_qty }}</span>
+							    </div>
+							</td>
+
+
+ 							<td style="width:10%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.closing_lot_qty }}</span>
+							    </div>
+							</td>
+
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right">
+					<ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </div>
+        </div>
+	</div>	
+</div>	

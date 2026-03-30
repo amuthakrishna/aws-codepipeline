@@ -1,0 +1,90 @@
+<div class="modal-header">
+    <h3 class="modal-title" id="modal-title">Customer Lorry Invoice  Details</h3>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" class="form-horizontal">
+                <div class="row no-margin margin-top-15" >
+                    <div class="col-md-12 no-padding" >
+                            <table class="table table-bordered table-hover margin-bottom-15">
+                                <thead>
+                                    <tr>
+                                        <th style="width:15%">Customer</th>
+                                        <th style="width:7%" class="text-right">Lemon</th>
+                                        <th style="width:7%" class="text-right">Thar</th>
+                                        <th style="width:7%" class="text-right">Box</th>
+                                        <th style="width:7%" class="text-right">B.O.</th>
+                                        <th style="width:7%" class="text-right">Full</th>
+                                        <th style="width:7%" class="text-right">Half</th>
+                                        <th style="width:10%" class="text-right">Total Amount</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr ng-repeat="rs in vm.rsCustomerCoverNoteDetailList" ng-click="vm.setSelectedRow(rs)"  hm-doubletap="vm.doAddCustomerLorryInvoiceDetailL(rs)">
+              
+
+                                        <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.customer_name }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td >
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis  text-right">{{ rs.lemon }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis  text-right">{{ rs.thar }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis  text-right">{{ rs.box }}</span>
+                                            </div>
+                                        </td>
+
+                                         <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis  text-right">{{ rs.bo }}</span>
+                                            </div>
+                                        </td>
+
+                                          <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis  text-right">{{ rs.full }}</span>
+                                            </div>
+                                        </td>
+
+                                          <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis  text-right">{{ rs.half }}</span>
+                                            </div>
+                                        </td>
+
+                                         <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis  text-right">{{ rs.total_amount }}</span>
+                                            </div>
+                                        </td>
+                                        
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>            
+                   </div>
+               </form>   
+          </div>
+ 
+    </div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary" type="button" ng-click="vm.doAddCustomerLorryInvoiceDetailL()">OK</button>
+    <button class="btn btn-warning" type="button" ng-click="vm.doCancel()">Cancel</button>
+</div>
+ 

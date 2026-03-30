@@ -1,0 +1,93 @@
+<div class="modal-header">
+    <!-- <h3 class="modal-title" id="modal-title" translate="form.module.ledger.TITLE">LEDGER</h3> -->
+    <h3 class="modal-title" id="modal-title">LEDGER FILTER</h3>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" class="form-horizontal">
+            <div class="form-group">
+                <div class="col-md-12">
+					<table class="table table-bordered table-hover margin-bottom-0" id="sample-table-4">
+						<thead>
+							<tr>
+								<th style="width:50%">Name</th>
+								<th style="width:25%">Place</th>
+                                <th style="width:25%">Mobile No</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';" hm-doubletap="rs.setActive == true  && vm.doOk()">
+								<td>
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.name }} </span>
+								        </label>
+								    </div>
+								</td>
+
+                                <td>
+                                    <div class="text-overflow-dynamic-container">
+                                        <label class="text-overflow-dynamic-ellipsis">
+                                            <span class="">{{ rs.place }} </span>
+                                        </label>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="text-overflow-dynamic-container">
+                                        <label class="text-overflow-dynamic-ellipsis">
+                                            <span class="">{{ rs.mobile_no }} </span>
+                                        </label>
+                                    </div>
+                                </td>                                
+							</tr>
+						</tbody>
+					</table>
+                </div>            
+            </div>
+        </form>    
+
+        <div class="row margin-bottom-10">
+        	<div class="col-sm-6 no-padding">
+                <form>
+                    <div class="row no-padding no-margin">
+                        <div class="col-xs-5 no-padding-left">
+                            
+                            <ui-select ng-model="vm.searchList" theme="bootstrap">
+                                <ui-select-match placeholder="Search Field...">
+                                    {{$select.selected.name}}
+                                </ui-select-match>
+                                <ui-select-choices repeat="rs in vm.rsSearchByField | filter: $select.search" position="up">
+                                    <span ng-bind-html="rs.name | highlight: $select.search"></span>
+                                </ui-select-choices>
+                            </ui-select>
+
+                        </div>
+
+                        <div class="col-xs-6 no-padding">
+                            <div class="input-group">
+                                <input type="text" id="txtSearch" class="form-control" placeholder="Search Criteria..."; ng-model="vm.search" ng-keyup="$event.keyCode == 13 ? vm.doSearch() : null" autofocus>
+                                <span class="input-group-btn">
+                                    <button type="button" class="btn btn-default" ng-click="vm.doSearch()"><i class="fa fa-search"></i></button>
+                                    <button type="button" class="btn btn-default" ng-click="vm.doRefresh()"><i class="fa fa-refresh"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>            
+
+            <div class="col-sm-6">
+                <div class="pull-right">
+                    <ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </div>
+        </div>  
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary" type="button" ng-click="vm.doOk()">OK</button>
+    <button class="btn btn-warning" type="button" ng-click="vm.doCancel()">Cancel</button>
+</div>

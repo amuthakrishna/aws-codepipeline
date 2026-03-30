@@ -1,0 +1,154 @@
+<div class="modal-header">
+    <div class="col-sm-11">
+       <h3 class="modal-title" id="modal-title">{{vm.formTitle}} <span ng-if="vm.postData.id > 0"> # {{ vm.postData.id }}</span></h3>
+    </div>
+     <div class="col-sm-1 no-padding">
+        <div class="pull-right">  
+             <button  type="button" ng-click="vm.doCancel()" class="btn btn-warning" ng-keydown="($event.key == 'Escape') && vm.doCancel()">
+                 <i class="fa fa-times"></i>
+            </button>  
+        </div>
+    </div>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    Date
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                    <input datepicker-localdate type="text" class="form-control" uib-datepicker-popup="{{vm.format}}" ng-model="vm.postData.journal_date" is-open="inputopened" ng-init="inputopened = false" ng-click="inputopened = !inputopened" datepicker-options="vm.datepickerOptions" ng-required="true" close-text="Close" />       
+
+                    <span class="label label-danger" ng-if="vm.postData.errors.transaction_date">Date is required</span>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    From
+                    <span class="symbol required"></span>
+                </label>
+
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <!-- <ui-select ng-model="vm.postData.from_ledger" theme="bootstrap" ng-change="vm.doChangeClosingBalance('from')">
+                            <ui-select-match placeholder="Select in the list...">
+                                {{$select.selected.name}}
+                            </ui-select-match>
+                            <ui-select-choices repeat="rs in vm.from_ledgers | filter: $select.search">
+                                <div ng-bind-html="rs.name | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select> -->
+                        <div id="scrollable-dropdown-menu">
+                            <input type="text" autoFocus class="form-control" placeholder="Select in the list.." ng-model="vm.postData.from_ledger" typeahead-on-select="vm.doChangeClosingBalance('from')" uib-typeahead=" ledger as ledger.name for ledger in vm.getLedger($viewValue,0)" typeahead-wait-ms ="500" typeahead-loading="loadingFrom" >
+                        </div> 
+
+                        <div class="input-group-btn search-result" ng-if="loadingFrom">
+                            <i class="fa fa-refresh fa-spin"></i> loading..
+                        </div>
+                         <div class="input-group-btn search-result" ng-if="vm.noFrom && vm.postData.from_ledger.length >=2 ">
+                          <!-- <i class="glyphicon glyphicon-remove"></i> --> No results..
+                        </div>  
+                        <span class="input-group-btn" ng-if="$root.super_admin || $root.menu_pages.setting_ledger.insert_allowed">
+                            <button tabindex="-1" type="button" ng-click="vm.AddNewModule('farmer')" class="btn btn-default">
+                                <span class="fa fa-plus"></span>
+                            </button>  
+                        </span>
+                    </div>
+                </div>
+                {{ vm.postData.closing_balance_from | customCrDrNumber }}
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    To
+                    <span class="symbol required"></span>
+                </label>
+
+                <div class="col-md-8">
+                    <div class="input-group">
+                        <!-- <ui-select ng-model="vm.postData.to_ledger" theme="bootstrap" ng-change="vm.doChangeClosingBalance('to')">
+                            <ui-select-match placeholder="Select in the list...">
+                                {{$select.selected.name}}
+                            </ui-select-match>
+                            <ui-select-choices repeat="rs in vm.to_ledgers | filter: $select.search">
+                                <div ng-bind-html="rs.name | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select> -->
+                        <div id="scrollable-dropdown-menu">
+                            <input type="text" class="form-control" placeholder="Select in the list.." ng-model="vm.postData.to_ledger" typeahead-on-select="vm.doChangeClosingBalance('to')" uib-typeahead=" ledger as ledger.name for ledger in vm.getLedger($viewValue,0)" typeahead-wait-ms ="500" typeahead-loading="loadingTo" >                          
+                        </div> 
+
+                        <div class="input-group-btn search-result" ng-if="loadingTo">
+                            <i class="fa fa-refresh fa-spin"></i> loading..
+                        </div>
+                         <div class="input-group-btn search-result" ng-if="vm.noTo && vm.postData.to_ledger.length >=2 ">
+                          <!-- <i class="glyphicon glyphicon-remove"></i> --> No results..
+                        </div>  
+                        <span class="input-group-btn" ng-if="$root.super_admin || $root.menu_pages.setting_ledger.insert_allowed">
+                            <button tabindex="-1" type="button" ng-click="vm.AddNewModule('cash_ac')" class="btn btn-default">
+                                <span class="fa fa-plus"></span>
+                            </button>  
+                        </span>
+                    </div>
+                </div>
+                {{ vm.postData.closing_balance_to | customCrDrNumber }}
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    Amount
+                </label>
+                <div class="col-sm-4">
+                    <div class="input-group">
+                        <span class="input-group-addon"> Rs. </span>
+                        <input type="text" class="form-control text-right" ng-model="vm.postData.amount" maxlength="12" valid-number-decimal2 select-on-click ng-blur="vm.doFormat()">
+                    </div>
+                </div>
+
+                <label class="col-sm-2 control-label" ng-hide="true">
+                    Nett Amt
+                </label>
+                <div class="col-sm-4" ng-hide="true">
+                    <div class="input-group">
+                        <span class="input-group-addon"> Rs. </span>
+                        <input type="text" class="form-control text-right" ng-model="vm.postData.nett_amount" maxlength="12" valid-number-decimal2 select-on-click ng-blur="vm.doFormat()" ng-disabled="true">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group" ng-hide="true">
+                <label class="col-sm-2 control-label">
+                    Disc %
+                </label>
+                <div class="col-sm-4">
+                    <div class="input-group">
+                        <input type="text" class="form-control text-right" ng-model="vm.postData.discount" maxlength="12" valid-number-decimal2 select-on-click ng-blur="vm.doFormat()">
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                        <input type="text" class="form-control text-right" ng-model="vm.postData.discount_amount" maxlength="12" valid-number-decimal2 select-on-click ng-blur="vm.doFormat()">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    Remarks
+                </label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" ng-model="vm.postData.remarks" maxlength="200">
+                </div>
+            </div>
+
+        </form>            
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary" type="button" ng-click="vm.doSave()" ng-if="vm.view_mode">Save</button>
+    <button class="btn btn-warning" type="button" ng-click="vm.doCancel()">Close</button>
+</div>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title></title>
+    <meta charset="utf-8">
+    <!-- Angular -->
+    <script src="../bower_components/angular/angular.min.js"></script>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="../bower_components/bootstrap/dist/css/bootstrap.min.css">
+    <!-- UI Bootstrap -->
+    <script src="../bower_components/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>    
+</head>
+
+<body>
+    <div id="keys_help">
+        <div class="modal-dialog modal-lg overflow-y">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title">Tamil Key Map</h4>
+                </div>
+                <div class="modal-body">                  
+                    <div class="table-responsive">
+                        <table class="table table-striped">  <!-- table-hover -->
+                            <tbody>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td>a</td>
+                                    <td>aa</td>
+                                    <td>i</td>
+                                    <td>ii</td>
+                                    <td>u</td>
+                                    <td>uu</td>
+                                    <td>e</td>
+                                    <td>ee</td>
+                                    <td>ai</td>
+                                    <td>o</td>
+                                    <td>oo</td>
+                                    <td>au</td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td title="a">அ</td>
+                                    <td title="aa">ஆ</td>
+                                    <td title="i">இ</td>
+                                    <td title="ii">ஈ</td>
+                                    <td title="u">உ</td>
+                                    <td title="uu">ஊ</td>
+                                    <td title="e">எ</td>
+                                    <td title="ee">ஏ</td>
+                                    <td title="ai">ஐ</td>
+                                    <td title="o">ஒ</td>
+                                    <td title="oo">ஓ</td>
+                                    <td title="au">ஔ</td>
+                                </tr>
+                                <tr>
+                                    <td>k</td>
+                                    <td title="k">க்</td>
+                                    <td title="k+a">க</td>
+                                    <td title="k+aa">கா</td>
+                                    <td title="k+i">கி</td>
+                                    <td title="k+ii">கீ</td>
+                                    <td title="k+u">கு</td>
+                                    <td title="k+uu">கூ</td>
+                                    <td title="k+e">கெ</td>
+                                    <td title="k+ee">கே</td>
+                                    <td title="k+ai">கை</td>
+                                    <td title="k+o">கொ</td>
+                                    <td title="k+oo">கோ</td>
+                                    <td title="k+au">கௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>ng</td>
+                                    <td title="ng">ங்</td>
+                                    <td title="ng+a">ங</td>
+                                    <td title="ng+aa">ஙா</td>
+                                    <td title="ng+i">ஙி</td>
+                                    <td title="ng+ii">ஙீ</td>
+                                    <td title="ng+u">ஙு</td>
+                                    <td title="ng+uu">ஙூ</td>
+                                    <td title="ng+e">ஙெ</td>
+                                    <td title="ng+ee">ஙே</td>
+                                    <td title="ng+ai">ஙை</td>
+                                    <td title="ng+o">ஙொ</td>
+                                    <td title="ng+oo">ஙோ</td>
+                                    <td title="ng+au">ஙௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>s</td>
+                                    <td title="s+">ச்</td>
+                                    <td title="s+a">ச</td>
+                                    <td title="s+aa">சா</td>
+                                    <td title="s+i">சி</td>
+                                    <td title="s+ii">சீ</td>
+                                    <td title="s+u">சு</td>
+                                    <td title="s+uu">சூ</td>
+                                    <td title="s+e">செ</td>
+                                    <td title="s+ee">சே</td>
+                                    <td title="s+ai">சை</td>
+                                    <td title="s+o">சொ</td>
+                                    <td title="s+oo">சோ</td>
+                                    <td title="s+au">சௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>nj</td>
+                                    <td title="nj">ஞ்</td>
+                                    <td title="nj+a">ஞ</td>
+                                    <td title="nj+aa">ஞா</td>
+                                    <td title="nj+i">ஞி</td>
+                                    <td title="nj+ii">ஞீ</td>
+                                    <td title="nj+u">ஞு</td>
+                                    <td title="nj+uu">ஞூ</td>
+                                    <td title="nj+e">ஞெ</td>
+                                    <td title="nj+ee">ஞே</td>
+                                    <td title="nj+ai">ஞை</td>
+                                    <td title="nj+o">ஞொ</td>
+                                    <td title="nj+oo">ஞோ</td>
+                                    <td title="nj+au">ஞௌ</td>
+                                </tr>
+                                <tr>
+                                    <td >d</td>
+                                    <td title="d">ட்</td>
+                                    <td title="d+a">ட</td>
+                                    <td title="d+aa">டா</td>
+                                    <td title="d+i">டி</td>
+                                    <td title="d+ii">டீ</td>
+                                    <td title="d+u">டு</td>
+                                    <td title="d+uu">டூ</td>
+                                    <td title="d+e">டெ</td>
+                                    <td title="d+ee">டே</td>
+                                    <td title="d+ai">டை</td>
+                                    <td title="d+o">டொ</td>
+                                    <td title="d+oo">டோ</td>
+                                    <td title="d+au">டௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>N</td>
+                                    <td title="N">ண்</td>
+                                    <td title="N+a">ண</td>
+                                    <td title="N+aa">ணா</td>
+                                    <td title="N+i">ணி</td>
+                                    <td title="N+ii">ணீ</td>
+                                    <td title="N+u">ணு</td>
+                                    <td title="N+uu">ணூ</td>
+                                    <td title="N+e">ணெ</td>
+                                    <td title="N+ee">ணே</td>
+                                    <td title="N+ai">ணை</td>
+                                    <td title="N+o">ணொ</td>
+                                    <td title="N+oo">ணோ</td>
+                                    <td title="N+au">ணௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>th</td>
+                                    <td title="th">த்</td>
+                                    <td title="th+a">த</td>
+                                    <td title="th+aa">தா</td>
+                                    <td title="th+i">தி</td>
+                                    <td title="th+ii">தீ</td>
+                                    <td title="th+u">து</td>
+                                    <td title="th+uu">தூ</td>
+                                    <td title="th+e">தெ</td>
+                                    <td title="th+ee">தே</td>
+                                    <td title="th+ai">தை</td>
+                                    <td title="th+o">தொ</td>
+                                    <td title="th+oo">தோ</td>
+                                    <td title="th+au">தௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>w</td>
+                                    <td title="w">ந்</td>
+                                    <td title="w+a">ந</td>
+                                    <td title="w+aa">நா</td>
+                                    <td title="w+i">நி</td>
+                                    <td title="w+ii">நீ</td>
+                                    <td title="w+u">நு</td>
+                                    <td title="w+uu">நூ</td>
+                                    <td title="w+e">நெ</td>
+                                    <td title="w+ee">நே</td>
+                                    <td title="w+ai">நை</td>
+                                    <td title="w+o">நொ</td>
+                                    <td title="w+oo">நோ</td>
+                                    <td title="w+au">நௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>p</td>
+                                    <td title="p">ப்</td>
+                                    <td title="p+a">ப</td>
+                                    <td title="p+aa">பா</td>
+                                    <td title="p+i">பி</td>
+                                    <td title="p+ii">பீ</td>
+                                    <td title="p+u">பு</td>
+                                    <td title="p+uu">பூ</td>
+                                    <td title="p+e">பெ</td>
+                                    <td title="p+ee">பே</td>
+                                    <td title="p+ai">பை</td>
+                                    <td title="p+o">பொ</td>
+                                    <td title="p+oo">போ</td>
+                                    <td title="p+au">பௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>m</td>
+                                    <td title="m">ம்</td>
+                                    <td title="m+a">ம</td>
+                                    <td title="m+aa">மா</td>
+                                    <td title="m+i">மி</td>
+                                    <td title="m+ii">மீ</td>
+                                    <td title="m+u">மு</td>
+                                    <td title="m+uu">மூ</td>
+                                    <td title="m+e">மெ</td>
+                                    <td title="m+ee">மே</td>
+                                    <td title="m+ai">மை</td>
+                                    <td title="m+o">மொ</td>
+                                    <td title="m+oo">மோ</td>
+                                    <td title="m+au">மௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>y</td>
+                                    <td title="y">ய்</td>
+                                    <td title="y+a">ய</td>
+                                    <td title="y+aa">யா</td>
+                                    <td title="y+i">யி</td>
+                                    <td title="y+ii">யீ</td>
+                                    <td title="y+u">யு</td>
+                                    <td title="y+uu">யூ</td>
+                                    <td title="y+e">யெ</td>
+                                    <td title="y+ee">யே</td>
+                                    <td title="y+ai">யை</td>
+                                    <td title="y+o">யொ</td>
+                                    <td title="y+oo">யோ</td>
+                                    <td title="y+au">யௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>r</td>
+                                    <td title="r">ர்</td>
+                                    <td title="r+a">ர</td>
+                                    <td title="r+aa">ரா</td>
+                                    <td title="r+i">ரி</td>
+                                    <td title="r+ii">ரீ</td>
+                                    <td title="r+u">ரு</td>
+                                    <td title="r+uu">ரூ</td>
+                                    <td title="r+e">ரெ</td>
+                                    <td title="r+ee">ரே</td>
+                                    <td title="r+ai">ரை</td>
+                                    <td title="r+o">ரொ</td>
+                                    <td title="r+oo">ரோ</td>
+                                    <td title="r+au">ரௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>l</td>
+                                    <td title="l">ல்</td>
+                                    <td title="l+a">ல</td>
+                                    <td title="l+aa">லா</td>
+                                    <td title="l+i">லி</td>
+                                    <td title="l+ii">லீ</td>
+                                    <td title="l+u">லு</td>
+                                    <td title="l+uu">லூ</td>
+                                    <td title="l+e">லெ</td>
+                                    <td title="l+ee">லே</td>
+                                    <td title="l+ai">லை</td>
+                                    <td title="l+o">லொ</td>
+                                    <td title="l+oo">லோ</td>
+                                    <td title="l+au">லௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>v</td>
+                                    <td title="v">வ்</td>
+                                    <td title="v+a">வ</td>
+                                    <td title="v+aa">வா</td>
+                                    <td title="v+i">வி</td>
+                                    <td title="v+ii">வீ</td>
+                                    <td title="v+u">வு</td>
+                                    <td title="v+uu">வூ</td>
+                                    <td title="v+e">வெ</td>
+                                    <td title="v+ee">வே</td>
+                                    <td title="v+ai">வை</td>
+                                    <td title="v+o">வொ</td>
+                                    <td title="v+oo">வோ</td>
+                                    <td title="v+au">வௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>z</td>
+                                    <td title="z">ழ்</td>
+                                    <td title="z+a">ழ</td>
+                                    <td title="z+aa">ழா</td>
+                                    <td title="z+i">ழி</td>
+                                    <td title="z+ii">ழீ</td>
+                                    <td title="z+u">ழு</td>
+                                    <td title="z+uu">ழூ</td>
+                                    <td title="z+e">ழெ</td>
+                                    <td title="z+ee">ழே</td>
+                                    <td title="z+ai">ழை</td>
+                                    <td title="z+o">ழொ</td>
+                                    <td title="z+oo">ழோ</td>
+                                    <td title="z+au">ழௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>L</td>
+                                    <td title="L">ள்</td>
+                                    <td title="L+a">ள</td>
+                                    <td title="L+aa">ளா</td>
+                                    <td title="L+i">ளி</td>
+                                    <td title="L+ii">ளீ</td>
+                                    <td title="L+u">ளு</td>
+                                    <td title="L+uu">ளூ</td>
+                                    <td title="L+e">ளெ</td>
+                                    <td title="L+ee">ளே</td>
+                                    <td title="L+ai">ளை</td>
+                                    <td title="L+o">ளொ</td>
+                                    <td title="L+oo">ளோ</td>
+                                    <td title="L+au">ளௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>R</td>
+                                    <td title="R">ற்</td>
+                                    <td title="R+a">ற</td>
+                                    <td title="R+aa">றா</td>
+                                    <td title="R+i">றி</td>
+                                    <td title="R+ii">றீ</td>
+                                    <td title="R+u">று</td>
+                                    <td title="R+uu">றூ</td>
+                                    <td title="R+e">றெ</td>
+                                    <td title="R+ee">றே</td>
+                                    <td title="R+ai">றை</td>
+                                    <td title="R+o">றொ</td>
+                                    <td title="R+oo">றோ</td>
+                                    <td title="R+au">றௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>n</td>
+                                    <td title="n">ன்</td>
+                                    <td title="n+a">ன</td>
+                                    <td title="n+aa">னா</td>
+                                    <td title="n+i">னி</td>
+                                    <td title="n+ii">னீ</td>
+                                    <td title="n+u">னு</td>
+                                    <td title="n+uu">னூ</td>
+                                    <td title="n+e">னெ</td>
+                                    <td title="n+ee">னே</td>
+                                    <td title="n+ai">னை</td>
+                                    <td title="n+o">னொ</td>
+                                    <td title="n+oo">னோ</td>
+                                    <td title="n+au">னௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>j</td>
+                                    <td title="j">ஜ்</td>
+                                    <td title="j+a">ஜ</td>
+                                    <td title="j+aa">ஜா</td>
+                                    <td title="j+i">ஜி</td>
+                                    <td title="j+ii">ஜீ</td>
+                                    <td title="j+u">ஜு</td>
+                                    <td title="j+uu">ஜூ</td>
+                                    <td title="j+e">ஜெ</td>
+                                    <td title="j+ee">ஜே</td>
+                                    <td title="j+ai">ஜை</td>
+                                    <td title="j+o">ஜொ</td>
+                                    <td title="j+oo">ஜோ</td>
+                                    <td title="j+au">ஜௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>S</td>
+                                    <td title="S">ஸ்</td>
+                                    <td title="S+a">ஸ</td>
+                                    <td title="S+aa">ஸா</td>
+                                    <td title="S+i">ஸி</td>
+                                    <td title="S+ii">ஸீ</td>
+                                    <td title="S+u">ஸு</td>
+                                    <td title="S+uu">ஸூ</td>
+                                    <td title="S+e">ஸெ</td>
+                                    <td title="S+ee">ஸே</td>
+                                    <td title="S+ai">ஸை</td>
+                                    <td title="S+o">ஸொ</td>
+                                    <td title="S+oo">ஸோ</td>
+                                    <td title="S+au">ஸௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>sh</td>
+                                    <td title="sh">ஷ்</td>
+                                    <td title="sh+a">ஷ</td>
+                                    <td title="sh+aa">ஷா</td>
+                                    <td title="sh+i">ஷி</td>
+                                    <td title="sh+ii">ஷீ</td>
+                                    <td title="sh+u">ஷு</td>
+                                    <td title="sh+uu">ஷூ</td>
+                                    <td title="sh+e">ஷெ</td>
+                                    <td title="sh+ee">ஷே</td>
+                                    <td title="sh+ai">ஷை</td>
+                                    <td title="sh+o">ஷொ</td>
+                                    <td title="sh+oo">ஷோ</td>
+                                    <td title="sh+au">ஷௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>h</td>
+                                    <td title="h">ஹ்</td>
+                                    <td title="h+a">ஹ</td>
+                                    <td title="h+aa">ஹா</td>
+                                    <td title="h+i">ஹி</td>
+                                    <td title="h+ii">ஹீ</td>
+                                    <td title="h+u">ஹு</td>
+                                    <td title="h+uu">ஹூ</td>
+                                    <td title="h+e">ஹெ</td>
+                                    <td title="h+ee">ஹே</td>
+                                    <td title="h+ai">ஹை</td>
+                                    <td title="h+o">ஹொ</td>
+                                    <td title="h+oo">ஹோ</td>
+                                    <td title="h+au">ஹௌ</td>
+                                </tr>
+                                <tr>
+                                    <td>q</td>
+                                    <td title="q">ஃ</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

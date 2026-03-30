@@ -1,0 +1,204 @@
+<div ng-controller="trialBalanceDetailReportCtrl as vm">
+	<section id="page-title">
+		<div class="row">
+			<div class="col-sm-4">
+				<h1 class="mainTitle" translate="form.module.trial_balance.TITLE_DETAIL_ENQUIRY">TRIAL BALANCE DETAILS</h1>
+			</div>
+
+			<div class="col-sm-4">
+				<h6 title="{{vm.search_header}}" class="tool-tip-overflow" style="font-weight:bold">{{vm.search_header}}</h6>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="pull-right">
+					<button type="button" class="btn btn-warning btn-squared" data-ng-click="vm.doFilter();" ng-keydown="vm.dokeypress($event)" id="btnfocus" auto-focus>  
+						<i class="fa fa-search"></i> Search
+					</button>      
+
+					<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrint();"  ng-if="$root.super_admin || $root.menu_pages.enquiry_trial_balance_detail.print_allowed">
+						<i class="fa fa-print"></i>
+						Print
+					</button>
+
+					<button type="button" class="btn btn-primary btn-squared"  data-ng-click="vm.doExcel();"  ng-if="$root.super_admin || $root.menu_pages.enquiry_trial_balance_detail.excel_allowed">
+						<i class="fa fa-file-excel-o"></i>
+						Excel
+					</button>
+
+					<!-- <button type="button" class="btn btn-primary btn-squared"  data-ng-click="vm.doSummary();">
+						<i class="fa fa-list-alt"></i>
+						Summary
+					</button> -->
+
+					<button type="button" class="btn btn-success btn-squared"  data-ng-click="vm.doBack();">
+						<i class="fa fa-arrow-left"></i>
+						Back
+					</button>
+					
+				</div>
+	      	</div>
+		</div>
+	</section>
+
+	<div class="container-fluid container-fullw bg-white">
+		<div class="row">
+			<div class="col-md-12">
+				<table class="table table-bordered" id="sample-table-4">
+					<thead>
+						<tr class="text-bold">
+                            <td colspan="4">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.ledger_name }}</span>
+							    </div>
+                            </td>	
+                            <td class="text-right">
+                            	Opening
+                            </td>		
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.opening_values.cash_credit }}</span>
+							    </div>
+							</td>
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.opening_values.cash_debit }}</span>
+							    </div>
+							</td>		                            
+						</tr>
+
+						<tr>
+							<th style="width:5%">#</th>
+							<!-- <th style="width:10%">Date</th> -->
+							<th style="width:10%;cursor: pointer;" ng-click="vm.sort('transaction_date')">Date
+								<i class="fa fa-sort" aria-hidden="true"></i> 
+							</th>
+							<th style="width:15%">Transaction</th>
+							<th style="width:10%;cursor: pointer;" ng-click="vm.sort('transaction_no')">No
+								<i class="fa fa-sort" aria-hidden="true"></i> 
+							</th>
+							<!-- <th style="width:10%">No</th> -->
+							<th style="width:20%">Name</th>
+							<th style="width:10%" class="text-right">Cash Cr</th>
+							<th style="width:10%" class="text-right">Cash Dr</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';" hm-doubletap="rs.setActive == true  && vm.doEdit()">
+
+							<td style="width:5%" class="hover_none">
+								<div class="text-overflow-dynamic-container">
+
+									<span class="text-overflow-dynamic-ellipsis" ng-if="rs.setActive == true">{{ (vm.NumberOfRows * (vm.CurrentPageNumber-1)) + $index+1 }}</span>
+									<span class="text-overflow-dynamic-ellipsis" ng-if="rs.setActive == false"></span>									
+							    </div>
+							</td>
+
+							<td style="width:10%" class="hover_none">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.transaction_date | date:'dd/MM/yyyy' }}</span>
+							    </div>
+							</td>
+
+							<td style="width:15%" class="hover_none">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.transaction_name }}</span>
+							    </div>
+							</td>
+
+							<td style="width:10%" class="hover_none">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.transaction_id }}</span>
+							    </div>
+							</td>
+
+							<td style="width:20%" class="hover_none">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.name }}</span>
+							    </div>
+							</td>
+
+
+ 							<td style="width:10%" class="text-right hover_none">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.cash_credit }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:10%" class="text-right hover_none">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.cash_debit }}</span>
+							    </div>
+							</td>																			
+
+						</tr>
+					</tbody>
+
+                   	<tfoot>
+                   		<tr class="text-bold">
+                            <td class="text-right" colspan="5">
+                            	Transaction Total
+                            </td>		
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.transaction_values.cash_credit }}</span>
+							    </div>
+							</td>
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.transaction_values.cash_debit }}</span>
+							    </div>
+							</td>		                            
+						</tr>
+                   		<tr class="text-bold">
+                            <td class="text-right" colspan="5">
+                            	Current Balance
+                            </td>		
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.total_values.cash_credit }}</span>
+							    </div>
+							</td>
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.total_values.cash_debit }}</span>
+							    </div>
+							</td>		                            
+						</tr>
+						<tr class="text-bold">
+                            <td class="text-right" colspan="5">
+                            	Closing
+                            </td>		
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.closing_values.cash_credit }}</span>
+							    </div>
+							</td>
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.closing_values.cash_debit }}</span>
+							    </div>
+							</td>		                            
+						</tr>
+                   	</tfoot>
+
+				</table>
+			</div>
+		</div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right">
+					<ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </div>
+        </div>
+	</div>	
+</div>	

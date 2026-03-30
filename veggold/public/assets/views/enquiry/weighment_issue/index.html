@@ -1,0 +1,188 @@
+<div ng-controller="weighmentIssueReportCtrl as vm">
+	<section id="page-title">
+		<div class="row">
+			<div class="col-sm-4">
+				<h1 class="mainTitle" translate="form.module.weighment_issue.TITLE_ENQUIRY">WeighMent Issue</h1>
+			</div>
+
+			<div class="col-sm-4">
+				<!-- {{vm.search_header}} -->
+				<h6 title="{{vm.search_header}}" class="tool-tip-overflow" style="font-weight:bold">{{vm.search_header}}</h6>
+			</div>
+
+			<div class="col-sm-4">
+				<div class="pull-right">
+					<button type="button" class="btn btn-warning btn-squared" data-ng-click="vm.doFilter();">  
+						<i class="fa fa-search"></i> Search
+					</button>      
+
+					<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrint();"  ng-if="$root.super_admin || $root.menu_pages.enquiry_weighment_issue.print_allowed">
+						<i class="fa fa-print"></i>
+						Print
+					</button>	
+
+					<button type="button" class="btn btn-primary btn-squared"  data-ng-click="vm.doExcel();"  ng-if="$root.super_admin || $root.menu_pages.enquiry_weighment_issue.excel_allowed">
+						<i class="fa fa-file-excel-o"></i>
+						Excel
+					</button>			
+				</div>
+	      	</div>
+		</div>
+	</section>
+
+	<div class="container-fluid container-fullw bg-white">
+		<div class="row">
+			<div class="col-md-12" style="overflow-x: scroll;border: 1px solid #e2e2e4;">
+				<div style="width: 125%">
+					<table class="table table-bordered table-hover" id="sample-table-4" style="table-layout: fixed;">
+						<thead>
+							<tr>
+								<th style="width:20%">Farmer Name</th>
+								<th style="width:20%">Item Name</th>
+								<th style="width:25%">Customer Name</th>
+								<th style="width:10%" class="text-right">Rec. Bags</th>
+								<th style="width:10%" class="text-right">Rec. Qty</th>								
+								<th style="width:10%" class="text-right">Iss. Bags</th>
+								<th style="width:10%" class="text-right">Iss. Qty</th>
+								<th style="width:10%" class="text-right">Diff. Bags</th>
+								<th style="width:10%" class="text-right">Diff. Qty</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';">
+								
+								<td>
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.farmer_name }}</span>
+								        </label>
+								    </div>
+								</td>
+
+								<td>
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.item_name }}</span>
+								        </label>
+								    </div>
+								</td>
+
+								<td>
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.customer_name }}</span>
+								        </label>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.no }}</span>
+								        </label>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.qty }}</span>
+								        </label>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.customer_no }}</span>
+								        </label>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.act_qty }}</span>
+								        </label>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.difference_bags }}</span>
+								        </label>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+										<label class="text-overflow-dynamic-ellipsis">
+									        <span class="">{{ rs.difference_qty }}</span>
+								        </label>
+								    </div>
+								</td>
+
+							</tr>
+						</tbody>
+
+	                   	<tfoot>
+	                        <tr class="text-bold">
+	                            <td class="text-right" colspan="3">
+									<div class="text-overflow-dynamic-container">
+								        <span class="text-overflow-dynamic-ellipsis">Total</span>
+								    </div>
+	                            </td>
+
+	 							<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+								        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_rec_bags }}</span>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+								        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_rec_qty }}</span>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+								        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_no_bags }}</span>
+								    </div>
+								</td>
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+								        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_issue_qty }}</span>
+								    </div>
+								</td>	
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+								        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_difference_bags }}</span>
+								    </div>
+								</td>	
+
+								<td class="text-right">
+									<div class="text-overflow-dynamic-container">
+								        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_difference_qty }}</span>
+								    </div>
+								</td>												
+	                        </tr>
+	                   	</tfoot>
+
+					</table>
+				</div>
+			</div>
+		</div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right">
+					<ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </div>
+        </div>
+	</div>	
+</div>	

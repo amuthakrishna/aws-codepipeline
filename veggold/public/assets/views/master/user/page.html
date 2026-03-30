@@ -1,0 +1,96 @@
+
+<div class="modal-header">
+    <div class="col-sm-11">
+         <h3 class="modal-title" id="modal-title">{{vm.formTitle}}</h3>
+    </div>
+     <div class="col-sm-1 no-padding">
+        <div class="pull-right">  
+             <button  type="button" ng-click="vm.doCancel()" class="btn btn-warning" ng-keydown="($event.key == 'Escape') && vm.doCancel()">
+                 <i class="fa fa-times"></i>
+            </button>  
+        </div>
+    </div>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label>
+                        Short Name
+                        <span class="symbol required"></span>
+                    </label>
+                    <input type="text" class="form-control" ng-model="vm.postData.short_name" maxlength="15" autofocus>
+                    <span class="label label-danger" ng-if="vm.postData.errors.short_name">Short name is required</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label>
+                        Name
+                        <span class="symbol required"></span>
+                    </label>
+                    <input type="text" class="form-control" ng-model="vm.postData.name" maxlength="50">
+                    <span class="label label-danger" ng-if="vm.postData.errors.name">Name is required</span>
+                </div>
+            </div>
+        </div>            
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label>
+                        User Name
+                        <span class="symbol required"></span>
+                    </label>
+                    <input type="text" class="form-control" ng-model="vm.postData.user_name" maxlength="25">
+                    <span class="label label-danger" ng-if="vm.postData.errors.user_name">User name is required</span>
+                </div>
+            </div>
+        
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label>
+                        Password
+                        <span class="symbol required"></span>
+                    </label>
+                    <input type="password" class="form-control" ng-model="vm.postData.password" maxlength="15">
+                    <span class="label label-danger" ng-if="vm.postData.errors.password">Password is required</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label>
+                        Permission
+                        <span class="symbol required"></span>
+                    </label>
+
+                    <ui-select ng-model="vm.postData.user_permission" theme="bootstrap">
+                        <ui-select-match placeholder="Select in the list...">
+                            {{$select.selected.name}}
+                        </ui-select-match>
+                        <ui-select-choices repeat="rs in vm.user_permissions | filter: $select.search">
+                            <div ng-bind-html="rs.name | highlight: $select.search"></div>
+                        </ui-select-choices>
+                    </ui-select>           
+                    <span class="label label-danger" ng-if="vm.postData.errors.user_permission">User Permission is required</span>
+                </div>
+            </div>
+        
+        </div>
+
+
+   </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary" type="button" ng-click="vm.doSave()" ng-if="vm.button">OK</button>
+    <button class="btn btn-warning" type="button" ng-click="vm.doCancel()">Cancel</button>
+</div>

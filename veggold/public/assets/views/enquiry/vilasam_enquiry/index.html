@@ -1,0 +1,162 @@
+<div ng-controller="vilasamEnquiryReportCtrl as vm">
+	<section id="page-title">
+		<div class="row">
+			<div class="col-sm-6">
+				<h1 class="mainTitle" translate="form.module.vilasam_enquiry.TITLE" >VILASAM ENQUIRY REPORT</h1>
+			</div>
+
+			<div class="col-sm-6">
+				<div class="pull-right">
+					<button type="button" class="btn btn-warning btn-squared" data-ng-click="vm.doFilter();">  
+						<i class="fa fa-search"></i> Search
+					</button>      
+
+					<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrint();"  ng-if="$root.super_admin || $root.menu_pages.enquiry_vilasam_enquiry.print_allowed">
+						<i class="fa fa-print"></i>
+						Print
+					</button>
+					<button type="button"  class="btn btn-primary btn-squared" data-ng-click="vm.doExport();"  ng-if="$root.super_admin || $root.menu_pages.enquiry_vilasam_enquiry.excel_allowed">
+						<i class="fa fa-file-excel-o"></i>
+						Excel
+					</button>
+					
+				</div>
+	      	</div>
+		</div>
+	</section>
+
+	<div class="container-fluid container-fullw bg-white">
+		<div class="row">
+			<div class="col-md-12">
+				<table class="table table-bordered table-hover" id="sample-table-4">
+					<thead>
+						<tr>
+							<th style="width:17%">Supplier</th>
+							<th style="width:15%">Item</th>
+							<th style="width:12%">Lot No</th>
+							<th style="width:8%" class="text-right">Recd qty</th>
+							<th style="width:9%" class="text-right">Recd Bags </th>
+							<th style="width:9%" class="text-right">Recd Value</th>
+							<th style="width:8%" class="text-right">Issued qty</th>
+							<th style="width:9%" class="text-right">Issued Bags </th>
+							<th style="width:9%" class="text-right">Issued Value</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';" hm-doubletap="rs.setActive == true  && vm.doEdit()">
+							<td style="width:17%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.farmer_name }}</span>
+							    </div>
+							</td>
+
+							<td style="width:15%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.item_name }}</span>
+							    </div>
+							</td>
+
+							<td style="width:12%">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.vilasam }}</span>
+							    </div>
+							</td>
+
+
+ 							<td style="width:9%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.received_qty }} </span>
+							    </div>
+							</td>
+
+ 							<td style="width:9%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.received_nos }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:9%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.received_value }}</span>
+							    </div>
+							</td>
+
+
+ 							<td style="width:8%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.issued_qty }} </span>
+							    </div>
+							</td>
+
+ 							<td style="width:9%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.issued_nos }}</span>
+							    </div>
+							</td>
+
+ 							<td style="width:9%" class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.issued_value }}</span>
+							    </div>
+							</td>
+
+						</tr>
+					</tbody>
+					<tfoot>
+                        <tr class="text-bold">
+                            <td class="text-right" colspan="3">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">Total</span>
+							    </div>
+                            </td>
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.received_qty }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.received_nos }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.received_value }}</span>
+							    </div>
+							</td>			
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.issued_qty }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.issued_nos }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.issued_value }}</span>
+							    </div>
+							</td>														
+                        </tr>
+                   	</tfoot>
+				</table>
+			</div>
+		</div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right">
+					<ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </div>
+        </div>
+	</div>	
+</div>	

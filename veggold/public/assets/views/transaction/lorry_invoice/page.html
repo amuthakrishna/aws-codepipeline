@@ -1,0 +1,461 @@
+<div class="modal-header">
+    <div class="col-sm-11">
+         <h3 class="modal-title" id="modal-title">{{vm.formTitle}} <span ng-if="vm.postData.id > 0"> # {{ vm.postData.id }}</span></h3>
+    </div>
+     <div class="col-sm-1 no-padding">
+        <div class="pull-right">  
+             <button  type="button" ng-click="vm.doCancel()" class="btn btn-warning" ng-keydown="($event.key == 'Escape') && vm.doCancel()">
+                 <i class="fa fa-times"></i>
+            </button>  
+        </div>
+    </div>
+</div>
+
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" class="form-horizontal" >
+            <div class="form-group">
+                    <label class="col-sm-2 control-label">
+                        Date
+                        <span class="symbol required"></span>
+                    </label>
+                    <div class="col-sm-4">
+                        <input datepicker-localdate type="text" class="form-control" uib-datepicker-popup="{{vm.format}}" ng-model="vm.postData.invoice_date" is-open="inputopened" ng-init="inputopened = false" ng-click="inputopened = !inputopened" datepicker-options="vm.datepickerOptions" ng-required="true" close-text="Close" ng-change="vm.doChangeUser()" ng-disabled="vm.postData.id > 0" ng-blur="vm.doChangeInvoiceDetails();" />       
+
+                        <span class="label label-danger" ng-if="vm.postData.errors.consignment_date">Date is required</span>
+                    </div>  
+
+
+
+                    <label class="col-sm-2 control-label">
+                        Lorry No
+                        <span class="symbol required"></span>
+                    </label>
+                    <div class="col-sm-4">
+                        <div  class="input-group">
+                            <div id="scrollable-dropdown-menu">
+                                <input type="text" id="txtLorryNo" class="form-control"  typeahead-on-select="" ng-model="vm.postData.lorry" uib-typeahead=" ledger as ledger.name for ledger in vm.getLedger($viewValue,11)" typeahead-wait-ms ="500" typeahead-loading="loadingLorryNo">                          
+                            </div> 
+
+                            <div class="input-group-btn search-result" ng-if="loadingLorryNo">
+                                <i class="fa fa-refresh fa-spin"></i> loading..
+                            </div>
+                             <div class="input-group-btn search-result" ng-if="vm.noLorryNo && vm.postData.lorry.length >=2 ">
+                              <!-- <i class="glyphicon glyphicon-remove"></i> --> No results..
+                            </div>                        
+                            <span class="input-group-btn">
+                                <button tabindex="-1" type="button" ng-click="vm.AddNewModule('lorry_no')" class="btn btn-default btn-squared border-left-0" ng-disabled="vm.record_status">
+                                    <span class="fa fa-plus"></span>
+                                </button>  
+                            </span>
+                             <span class="input-group-btn">
+                                <button tabindex="-1" type="button" ng-click="vm.doClearLorryNo()" class="btn btn-default btn-squared">
+                                    <span class="fa fa-times"></span>
+                                </button>                         
+                            </span>                       
+                        </div>
+
+                     <span class="label label-danger" ng-if="vm.postData.errors.lorry">Lorry No is required</span>   
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    Agent
+                     <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                    <div  class="input-group">
+                        <div id="scrollable-dropdown-menu">
+                            <input type="text" id="txtAgentLedger" class="form-control"  typeahead-on-select="vm.doChangeAgent()" ng-model="vm.postData.agent" uib-typeahead=" ledger as ledger.name for ledger in vm.getLedger($viewValue,10)" typeahead-wait-ms ="500" typeahead-loading="loadingAgents">                          
+                        </div> 
+
+                        <div class="input-group-btn search-result" ng-if="loadingAgents">
+                            <i class="fa fa-refresh fa-spin"></i> loading..
+                        </div>
+                         <div class="input-group-btn search-result" ng-if="vm.noAgents && vm.postData.agent.length >=2 ">
+                          <!-- <i class="glyphicon glyphicon-remove"></i> --> No results..
+                        </div>                        
+                        <span class="input-group-btn">
+                            <button tabindex="-1" type="button" ng-click="vm.AddNewModule('agent')" class="btn btn-default btn-squared border-left-0" ng-disabled="vm.record_status">
+                                <span class="fa fa-plus"></span>
+                            </button>  
+                        </span>
+                         <span class="input-group-btn">
+                            <button tabindex="-1" type="button" ng-click="vm.doClearAgent()" class="btn btn-default btn-squared">
+                                <span class="fa fa-times"></span>
+                            </button>                         
+                        </span>                       
+                    </div>
+
+                    <span class="label label-danger" ng-if="vm.postData.errors.agent">Agent is required</span>   
+                </div>
+
+                <label class="col-sm-2 control-label">
+                    Driver Name
+                     <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                    <div  class="input-group">
+                        <div id="scrollable-dropdown-menu">
+                            <input type="text" id="txtDriverLedger" class="form-control"  typeahead-on-select="vm.doChangeDriver()" ng-model="vm.postData.driver" uib-typeahead=" ledger as ledger.name for ledger in vm.getLedger($viewValue,12)" typeahead-wait-ms ="500" typeahead-loading="loadingDrivers">                          
+                        </div> 
+
+                        <div class="input-group-btn search-result" ng-if="loadingDrivers">
+                            <i class="fa fa-refresh fa-spin"></i> loading..
+                        </div>
+                         <div class="input-group-btn search-result" ng-if="vm.noAgents && vm.postData.driver.length >=2 ">
+                          <!-- <i class="glyphicon glyphicon-remove"></i> --> No results..
+                        </div>                        
+                        <span class="input-group-btn">
+                            <button tabindex="-1" type="button" ng-click="vm.AddNewModule('driver')" class="btn btn-default btn-squared border-left-0" ng-disabled="vm.record_status">
+                                <span class="fa fa-plus"></span>
+                            </button>  
+                        </span>
+                         <span class="input-group-btn">
+                            <button tabindex="-1" type="button" ng-click="vm.doClearDriver()" class="btn btn-default btn-squared">
+                                <span class="fa fa-times"></span>
+                            </button>                         
+                        </span>                       
+                    </div>
+
+                    <span class="label label-danger" ng-if="vm.postData.errors.driver">Driver Name is required</span>   
+                </div>
+            </div>
+    
+
+            <div class="panel panel-white no-radius padding-15">
+                <div class="row row-with-title-only">
+                    <div class="col-md-6 no-padding">
+                        <h4>Customer Lorry Invoice Details <span class="symbol required"></span></h4>
+                    </div> 
+                    <div class="col-md-6 no-padding">
+                        <div class="pull-right">
+                            <button class="btn btn-primary btn-lg"   type="button" ng-click="vm.doAddCustomerInvoiceDetails()" style="width:205px;font-size: 14px;">Show Details</button>
+                        </div>
+                    </div>               
+                </div> <br>               
+
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <table class="table table-bordered table-hover margin-bottom-0">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%">Customer</th>
+                                    <th style="width:7%" class="text-right">Lemon</th>
+                                    <th style="width:7%" class="text-right">Thar</th>
+                                    <th style="width:7%" class="text-right">Box</th>
+                                    <th style="width:7%" class="text-right">B.O.</th>
+                                    <th style="width:7%" class="text-right">Full</th>
+                                    <th style="width:7%" class="text-right">Half</th>
+                                    <th style="width:10%" class="text-right">Total Amount</th>
+                                    <th style="width:5%" class="text-center">&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="rs in vm.rsCustomerLorryInvoiceDetailList" ng-click="vm.setCustomerSelectedRow(rs)" data-ng-class="rs === vm.customerSelectedRecord ? 'table-row-selected' : '';"  ng-mouseover="open = true" ng-mouseleave="open = false">
+                                    <td style="background-color: #e7e7e9">
+                                         <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.customer_name }}</span>
+                                        </div>
+
+                                    </td>
+
+                                    <td style="background-color: #e7e7e9">
+                                        <div class="text-overflow-dynamic-container">
+                                            <span class="text-overflow-dynamic-ellipsis text-right">{{ rs.lemon }}</span></div>
+                                        </div> 
+                                    </td>   
+
+                                  <td style="background-color: #e7e7e9">
+                                       <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ rs.thar }}</span>
+                                        </div> 
+
+                                  </td>
+
+                                   <td style="background-color: #e7e7e9">
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis  text-right">{{ rs.box }}</span>
+                                        </div>
+                                    </td>
+ 
+                                   <td style="background-color: #e7e7e9">
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ rs.bo }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td style="background-color: #e7e7e9">
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ rs.full }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td style="background-color: #e7e7e9">
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ rs.half }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td style="background-color: #e7e7e9">
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ rs.total_amount }}</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="table-remove-button-center" ng-show="open">
+                                            <button type="button" class="btn-primary-color text-center" data-ng-click="vm.doRemoveCustomerLorryInvoice($index)">X
+                                            </button>                                
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>                                    
+                                    <!-- <td>&nbsp;</td> -->
+                                    <td  class="text-right text-bold">
+                                        <div class="text-overflow-dynamic-container">
+                                            <span class="text-overflow-dynamic-ellipsis">Total</span>
+                                        </div>
+                                    </td>
+
+                                    <!-- <td>&nbsp;</td> -->
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.customer_total_lemon }}</span>
+                                        </div>
+                                    </td>
+
+                                    <!-- <td>&nbsp;</td> -->
+
+                                    <td>
+                                       <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.customer_total_thar }}</span>
+                                        </div>
+                                    </td>
+
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.customer_total_box }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.customer_total_bo }}</span>
+                                        </div>
+                                    </td>   
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.customer_total_full }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.customer_total_half }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.customer_total_amount }}</span>
+                                        </div>
+                                    </td>  
+                                    <td></td>                      
+                                </tr>
+                            </tfoot>                        
+                        </table>
+                    </div>            
+                </div>
+            </div>
+
+             <div class="panel panel-white no-radius padding-15">
+                <div class="row row-with-title-only">
+                    <div class="col-md-6 no-padding">
+                        <h4>Supplier Lorry Invoice Details <span class="symbol required"></span></h4>
+                    </div>                
+                </div> <br>               
+
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <table class="table table-bordered table-hover margin-bottom-0">
+                            <thead>
+                                <tr>
+                                    <th style="width:25%">Supplier</th>
+                                    <th style="width:7%" class="text-right">Lemon</th>
+                                    <th style="width:7%" class="text-right">Thar</th>
+                                    <th style="width:7%" class="text-right">Box</th>
+                                    <th style="width:7%" class="text-right">B.O.</th>
+                                    <th style="width:7%" class="text-right">Full</th>
+                                    <th style="width:7%" class="text-right">Half</th>
+                                    <th style="width:10%" class="text-right">Total Amount</th>
+                                    <th style="width:5%" class="text-center">&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="rs in vm.rsSupplierLorryInvoiceDetailList" ng-click="vm.setSupplierSelectedRow(rs)" data-ng-class="rs === vm.SupplierSelectedRecord ? 'table-row-selected' : '';"  ng-mouseover="open = true" ng-mouseleave="open = false"  hm-doubletap="vm.doEditSupplierInvoicedetails()">
+                                    <td >
+                                        <input type="text" id="txtSuppliers" class="form-control"  typeahead-on-select="vm.doChangeSupplier()"  uib-typeahead=" ledger as ledger.name for ledger in vm.getLedger($viewValue,5)" typeahead-wait-ms ="500" typeahead-loading="loadingSuppliers" ng-model="vm.rsSupplierLorryInvoiceDetailList[$index].supplier" ng-init="vm.getJson($index)">   
+                                    </td>
+
+                                    <td>
+                                        <input type="text" class="form-control text-right" ng-model="vm.rsSupplierLorryInvoiceDetailList[$index].lemon" maxlength="12" valid-number-decimal3 select-on-click ng-blur="vm.supplierInvoiceTotalUpdate($index)">
+                                    </td>
+ 
+
+                                    <td>
+                                        <input type="text" class="form-control text-right" ng-model="vm.rsSupplierLorryInvoiceDetailList[$index].thar" maxlength="12" valid-number-decimal3 select-on-click ng-blur="vm.supplierInvoiceTotalUpdate($index)">
+                                    </td>  
+
+                                    <td>
+                                        <input type="text" class="form-control text-right" ng-model="vm.rsSupplierLorryInvoiceDetailList[$index].box" maxlength="12" valid-number-decimal3 select-on-click ng-blur="vm.supplierInvoiceTotalUpdate($index)">
+                                    </td> 
+
+                                    <td>
+                                        <input type="text" class="form-control text-right" ng-model="vm.rsSupplierLorryInvoiceDetailList[$index].bo" maxlength="12" valid-number-decimal3 select-on-click ng-blur="vm.supplierInvoiceTotalUpdate($index)">
+                                    </td> 
+ 
+                                    <td>
+                                        <input type="text" class="form-control text-right" ng-model="vm.rsSupplierLorryInvoiceDetailList[$index].full" maxlength="12" valid-number-decimal3 select-on-click ng-blur="vm.supplierInvoiceTotalUpdate($index)">
+                                    </td> 
+
+                                    <td>
+                                        <input type="text" class="form-control text-right" ng-model="vm.rsSupplierLorryInvoiceDetailList[$index].half" maxlength="12" valid-number-decimal3 select-on-click ng-blur="vm.supplierInvoiceTotalUpdate($index)">
+                                    </td> 
+
+                                    <td>
+                                        <input type="text" class="form-control text-right" ng-model="vm.rsSupplierLorryInvoiceDetailList[$index].total_amount" maxlength="12" valid-number-decimal3 select-on-click ng-blur="vm.supplierInvoiceTotalUpdate($index)">
+                                    </td> 
+                                    <td>
+                                        <div class="table-remove-button-center" ng-show="open">
+                                            <button type="button" class="btn-primary-color text-center" data-ng-click="vm.doRemoveSupplierLorryInvoice($index)">X
+                                            </button>                                
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr> 
+
+                                    <td>
+                                        <div class="col-md-10">
+                                            <button class="btn btn-primary btn-sm"  style="font-size: 14px;"   type="button" ng-click="vm.doAddSupplierLorryInvoice()">Add New Record</button>
+                                        </div>
+                                        <div class="col-md-2 no-padding">
+                                            <div class="text-right text-bold">
+                                                <div class="text-overflow-dynamic-container">
+                                                   <span class="text-overflow-dynamic-ellipsis">Total</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+ 
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.supplier_total_lemon }}</span>
+                                        </div>
+                                    </td>
+ 
+                                    <td>
+                                       <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.supplier_total_thar }}</span>
+                                        </div>
+                                    </td>
+
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.supplier_total_box }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.supplier_total_bo }}</span>
+                                        </div>
+                                    </td>   
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.supplier_total_full }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.supplier_total_half }}</span>
+                                        </div>
+                                    </td>   
+
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.supplier_total_amount }}</span>
+                                        </div>
+                                    </td>  
+
+                                    <td></td> 
+                       
+                                </tr>
+                            </tfoot>                        
+                        </table>
+                    </div>            
+                </div>
+            </div>
+
+
+
+
+            <div class="panel panel-white no-radius padding-15">
+                
+                <div class="panel-body">
+                    <form role="form" class="form-horizontal">
+                        <div class = "form-group">   
+
+                            <div class="col-sm-8 no-padding">
+
+                            </div>
+
+                            
+                            <label class="col-sm-2 control-label">
+                                Cooly
+                            </label>
+                            <div class="col-sm-2">
+                               <input type="text"  class="form-control text-right" data-ng-model="vm.postData.cooly" select-on-click 
+                               ng-blur="vm.doFormat()"> 
+                            </div> 
+                        </div>
+                    </form>
+                    <form role="form" class="form-horizontal">
+                        <div class = "form-group">   
+
+                            <div class="col-sm-8 no-padding">
+
+                            </div>
+
+                            
+                            <label class="col-sm-2 control-label">
+                                Total 
+                            </label>
+                            <div class="col-sm-2">
+                               <input type="text" tabindex="{{$root.skip_cess}}" class="form-control text-right" data-ng-model="vm.postData.total_nett_amount" select-on-click ng-blur="vm.doFormat()" ng-disabled="true"> 
+                            </div> 
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </form>            
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary buttonfocus" type="button" ng-click="vm.doSave()" ng-if="vm.view_mode">Save</button>
+    <button class="btn btn-warning buttonfocus" type="button" ng-click="vm.doCancel()">Close</button>
+</div>

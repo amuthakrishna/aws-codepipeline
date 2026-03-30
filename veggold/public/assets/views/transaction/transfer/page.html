@@ -1,0 +1,303 @@
+<div class="modal-header">
+    <h3 class="modal-title" id="modal-title">{{vm.formTitle}} <span ng-if="vm.postData.id > 0"> # {{ vm.postData.id }}</span></h3>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    Date
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                    <input datepicker-localdate type="text" class="form-control" uib-datepicker-popup="{{vm.format}}" ng-model="vm.postData.transfer_date" is-open="inputopened" ng-init="inputopened = false" ng-click="inputopened = !inputopened" datepicker-options="vm.datepickerOptions" ng-required="true" close-text="Close" ng-change="vm.doChangeDate()" />       
+
+                    <span class="label label-danger" ng-if="vm.postData.errors.transfer_date">Date is required</span>
+                </div> 
+            </div>
+            
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    From
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                   <ui-select focus-on="autoFocus" ng-model="vm.postData.from_ledger" theme="bootstrap" ng-change="vm.doChangeClosingBalance('from')">
+                            <ui-select-match placeholder="Select in the list...">
+                                {{$select.selected.name}}
+                            </ui-select-match>
+                            <ui-select-choices repeat="rs in vm.from_ledgers | filter: $select.search">
+                                <div ng-bind-html="rs.name | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select>     
+                </div>
+
+                <label class="col-sm-2 control-label">
+                    To
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-4">
+                   <!-- <ui-select ng-model="vm.postData.to_ledger" theme="bootstrap" ng-change="vm.doChangeClosingBalance('to')">
+                            <ui-select-match placeholder="Select in the list...">
+                                {{$select.selected.name}}
+                            </ui-select-match>
+                            <ui-select-choices repeat="rs in vm.to_ledgers | filter: $select.search">
+                                <div ng-bind-html="rs.name | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select> -->   
+                    <div id="scrollable-dropdown-menu">
+                        <input type="text" class="form-control" placeholder="Select in the list.." ng-model="vm.postData.to_ledger" typeahead-on-select="vm.doChangeClosingBalance('to')" uib-typeahead=" ledger as ledger.name for ledger in vm.getLedger($viewValue,3)" typeahead-wait-ms ="500" typeahead-loading="loadingCustomers" >                          
+                    </div> 
+
+                    <div class="input-group-btn search-result" ng-if="loadingCustomers">
+                        <i class="fa fa-refresh fa-spin"></i> loading..
+                    </div>
+                     <div class="input-group-btn search-result" ng-if="vm.noCustomers && vm.postData.to_ledger.length >=2 ">
+                      <!-- <i class="glyphicon glyphicon-remove"></i> --> No results..
+                    </div>   
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    Opening
+                </label>
+                <div class="col-sm-2">
+                    <input type="hidden" class="form-control text-right" data-ng-model="vm.postData.opening_balance_from" ng-disabled="true" ng-blur="vm.doFormatPage()"> 
+                   <input type="text" class="form-control text-right" data-ng-model="vm.opening_balance_from" ng-disabled="true" ng-blur="vm.doFormatPage()">        
+                </div>
+
+                <label class="col-sm-4 control-label">
+                    &nbsp;
+                </label>
+                <div class="col-sm-2">
+                    <input type="hidden" class="form-control text-right" data-ng-model="vm.postData.opening_balance_to" ng-disabled="true" ng-blur="vm.doFormatPage()"> 
+                   <input type="text" class="form-control text-right" data-ng-model="vm.opening_balance_to" ng-disabled="true" ng-blur="vm.doFormatPage()">        
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">
+                    Closing
+                </label>
+                <div class="col-sm-2">
+                    <input type="hidden" class="form-control text-right" data-ng-model="vm.postData.closing_balance_from" ng-disabled="true" ng-blur="vm.doFormatPage()">
+                   <input type="text" class="form-control text-right" data-ng-model="vm.closing_balance_from" ng-disabled="true" ng-blur="vm.doFormatPage()">        
+                </div>
+
+                <label class="col-sm-4 control-label">
+                    &nbsp;
+                </label>
+                <div class="col-sm-2">
+                    <input type="hidden" class="form-control text-right" data-ng-model="vm.postData.closing_balance_to" ng-disabled="true" ng-blur="vm.doFormatPage()">
+                   <input type="text" class="form-control text-right" data-ng-model="vm.closing_balance_to" ng-disabled="true" ng-blur="vm.doFormatPage()">        
+                </div>
+            </div>
+
+            <div class="panel panel-white no-radius padding-15">
+               <div class="row row-with-title-only">
+                    <div class="col-md-6 no-padding">
+                        &nbsp;                    
+                    </div>
+
+                     <div class="col-md-6 no-padding">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default btn-squared" data-ng-click="vm.doCreate();">    
+                                <i class="fa fa-plus"></i>
+                            </button>      
+
+                            <button type="button" class="btn btn-default btn-squared"  data-ng-click="vm.doEdit();">
+                                <i class="fa fa-edit"></i>
+                            </button>
+
+                            <button type="button" class="btn btn-default btn-squared"  data-ng-click="vm.doDelete();">
+                                <i class="fa fa-remove"></i>
+                            </button>
+                        </div>
+                    </div>                  
+                </div> <br>           
+
+                <div class="form-group">
+                    <div class="col-md-12">
+                        <table class="table table-bordered table-hover margin-bottom-0">
+                            <thead>
+                                <tr>
+                                    <th style="width:5%">S.No</th>
+                                    <th style="width:25%">Particulars</th>
+                                    <th style="width:15%" class="text-right">No. of Bags</th>
+                                    <th style="width:10%" class="text-right">Qty</th>
+                                    <th style="width:10%" class="text-right">From Rate</th>
+                                    <th style="width:10%" class="text-right">From Amount</th>
+                                    <th style="width:10%" class="text-right">To Rate</th>
+                                    <th style="width:10%" class="text-right">To Amount</th>
+                                    <th style="width:5%" class="text-center" ng-if="vm.delete_button == 1">&nbsp;</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                    <tr ng-repeat="rs in vm.rsTransactionDetailList" ng-click="vm.setSelectedRow(rs)" data-ng-class="rs === vm.selectedRecord ? 'table-row-selected' : '';" hm-doubletap="vm.doEdit()">
+                                        <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ $index+1 }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.item_name }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.no }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.qty }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.from_rate_value }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.from_amount }}</span>
+                                            </div>                                    
+                                        </td>
+
+                                        <td class="text-right">
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.rate_value }}</span>
+                                            </div>
+                                        </td>
+
+                                        <td class="text-right">
+                                            <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis">{{ rs.amount }}</span>
+                                            </div>                                    
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            <tfoot>
+                                <tr>
+                                    
+                                    <td  class="text-right text-bold" colspan="2">
+                                        <div class="text-overflow-dynamic-container">
+                                            <span class="text-overflow-dynamic-ellipsis">Total</span>
+                                        </div>
+                                    </td>
+
+                                    
+                                    <td>
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.total_no }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                           <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.total_qty }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td colspan="1">
+                                       
+                                        <div class="text-overflow-dynamic-container">
+                                              &nbsp;
+                                        </div>
+                                    </td>  
+
+                                    <td>                                       
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.from_total_amount }}</span>
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                       
+                                        <div class="text-overflow-dynamic-container">
+                                              &nbsp;
+                                        </div>
+                                    </td>
+
+                                    <td>                                       
+                                        <div class="text-overflow-dynamic-container">
+                                                <span class="text-overflow-dynamic-ellipsis text-right">{{ vm.postData.total_amount }}</span>
+                                        </div>
+                                    </td>                     
+                                </tr>
+                            </tfoot>                        
+                        </table>
+                    </div>            
+                </div>
+            </div>
+
+            <div class="panel panel-white no-radius padding-15">
+            
+            <div class="panel-body">
+                <form role="form" class="form-horizontal">
+                    <div class = "form-group">        
+                        <label class="col-sm-2 control-label">
+                            Add
+                        </label>
+
+                        <div class="col-md-2">
+                            <input type="text" class="form-control text-right" data-ng-model="vm.postData.add_amount" select-on-click ng-blur="vm.doFormatPage()"> 
+                        </div>
+          
+                        <label class="col-sm-2 control-label">
+                            Description
+                        </label>
+
+                        <div class="col-md-2">
+                            <input type="text" class="form-control" data-ng-model="vm.postData.add_description">                                     
+                        </div>
+                    </div>
+                </form>
+
+                <form role="form" class="form-horizontal">
+                    <div class = "form-group">
+                        <label class="col-sm-2 control-label">
+                            Less
+                        </label>
+
+                        <div class="col-md-2">
+                            <input type="text" class="form-control text-right" data-ng-model="vm.postData.less_amount" select-on-click ng-blur="vm.doFormatPage()"> 
+                        </div>
+          
+                        <label class="col-sm-2 control-label">
+                            Description
+                        </label>
+
+                        <div class="col-md-2">
+                            <input type="text" class="form-control" data-ng-model="vm.postData.less_description">                            
+                        </div>
+
+                        <label class="col-sm-2 control-label">
+                            Nett Amount
+                        </label>
+
+                        <div class="col-md-2">
+                            <input type="text" class="form-control text-right" data-ng-model="vm.postData.nett_amount" ng-disabled="true" ng-blur="vm.doFormatPage()"> 
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        </form>            
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-primary" type="button" ng-click="vm.doSave()" ng-if="vm.view_mode">Save</button>
+    <button class="btn btn-warning" type="button" ng-click="vm.doCancel()">Close</button>
+</div>

@@ -1,0 +1,72 @@
+
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-title">{{vm.formTitle}}</h4>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" class="form-horizontal">
+            <div class="form-group">
+                <label class="col-sm-4 control-label">
+                    From Date
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-2">
+                    <input type="text" class="form-control" uib-datepicker-popup="{{vm.format}}" ng-model="vm.postData.date_from" is-open="inputopened_fromdate" ng-init="inputopened_fromdate = false" ng-click="inputopened_fromdate = !inputopened_fromdate" datepicker-options="vm.datepickerOptions" close-text="Close" />       
+                </div>
+
+                <label class="col-sm-2 control-label">
+                    To Date
+                    <span class="symbol required"></span>
+                </label>
+                <div class="col-sm-2">
+                    <input type="text" class="form-control" uib-datepicker-popup="{{vm.format}}" ng-model="vm.postData.date_to" is-open="inputopened_todate" ng-init="inputopened_todate = false" ng-click="inputopened_todate = !inputopened_todate" datepicker-options="vm.datepickerOptions" close-text="Close" />       
+                </div>
+            </div>
+
+            <div class="form-group">
+                 <label class="col-sm-4 control-label">
+                    Groups
+                </label>
+
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <ui-select ng-model="vm.postData.group" theme="bootstrap">
+                            <ui-select-match placeholder="Select in the list...">
+                                {{$select.selected.name}}
+                            </ui-select-match>
+                            <ui-select-choices repeat="rs in vm.groups | filter: $select.search">
+                                <div ng-bind-html="rs.name | highlight: $select.search"></div>
+                            </ui-select-choices>
+                        </ui-select>  
+                        <span class="input-group-btn">
+                                <button ng-click="vm.postData.group = undefined" class="btn btn-default btn-squared">
+                                    <span class="fa fa-times"></span>
+                                </button>                         
+                        </span>
+                    </div>    
+                </div>
+
+            </div>
+            <div class = "form-group">
+                <label class="col-sm-4 control-label">
+                    &nbsp;
+                </label>
+
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <input type="checkbox" id="suppress_zero_value" ng-true-value="1" ng-false-value="0" ng-model="vm.postData.suppress_zero_value">    
+                        <label for="suppress_zero_value">Suppress the zero value</label>
+                    </div> 
+                </div>
+            </div>
+        </form>            
+    </div>
+</div>
+
+<div class="modal-footer">
+    <button class="btn btn-success pull-left" type="button" ng-click="vm.doReset()"><i class="fa fa-refresh"></i> Reset</button>
+
+    <button class="btn btn-primary" type="button" ng-click="vm.doSearch()"><i class="fa fa-search"></i> Search</button>
+    <button class="btn btn-warning" type="button" ng-click="vm.doCancel()"><i class="fa fa-times"></i> Cancel</button>
+</div>

@@ -1,0 +1,223 @@
+<div ng-controller="lorrytInvoiceReportCtrl as vm">
+	<section id="page-title">
+		<div class="row">
+			<div class="col-sm-9">
+				<h1 class="mainTitle" ng-if="vm.report_type ==2" translate="form.module.lorry_invoice.TITLE_ENQUIRY_CUSTOMER_DETAIL">Customer Lorry Invoice Detail</h1>
+				<h1 class="mainTitle" ng-if="vm.report_type ==3" translate="form.module.lorry_invoice.TITLE_ENQUIRY_SUPPLIER_DETAIL">Supplier Lorry Invoice Detail</h1>
+			</div>
+
+			<div class="col-sm-3">
+				<div class="pull-right">
+					<button type="button" class="btn btn-warning btn-squared" data-ng-click="vm.doFilter(2);">  
+						<i class="fa fa-search"></i> Search
+					</button>      
+
+					<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrint(2);"  ng-if=" vm.report_type ==2 && ($root.super_admin || $root.menu_pages.enquiry_customer_lorry_invoice_detail.print_allowed)">
+						<i class="fa fa-print"></i>
+						Print
+					</button>
+
+					<button type="button" class="btn btn-primary btn-squared"  data-ng-click="vm.doExcel(2);"  ng-if=" vm.report_type ==2 && ($root.super_admin || $root.menu_pages.enquiry_customer_lorry_invoice_detail.excel_allowed)">
+						<i class="fa fa-file-excel-o"></i>
+						Excel
+					</button>		
+
+					<button type="button" class="btn btn-info btn-squared"  data-ng-click="vm.doPrint(2);"  ng-if=" vm.report_type ==3 && ($root.super_admin || $root.menu_pages.enquiry_supplier_lorry_invoice_detail.print_allowed)">
+						<i class="fa fa-print"></i>
+						Print
+					</button>
+
+					<button type="button" class="btn btn-primary btn-squared"  data-ng-click="vm.doExcel(2);"  ng-if="vm.report_type ==3 && ($root.super_admin|| $root.menu_pages.enquiry_supplier_lorry_invoice_detail.excel_allowed)">
+						<i class="fa fa-file-excel-o"></i>
+						Excel
+					</button>
+				</div>
+	      	</div>
+		</div>
+	</section>
+
+	<div class="container-fluid container-fullw bg-white">
+		<div class="row">
+			<div class="col-md-12" style="overflow-x: scroll;border: 1px solid #e2e2e4;">
+                 <div style="width: 140%">
+				<table class="table table-bordered table-hover" id="sample-table-4" style="table-layout: fixed;">
+					<thead>
+						<tr>
+							<th style="width:8%">No</th>
+							<th style="width:10%">Date</th>
+							<th style="width:15%">Lorry No</th>
+							<th style="width:15%">Agent</th>
+							<th style="width:15%">Driver</th>
+							<th style="width:15%" ng-if="vm.report_type ==2">Customer</th>
+							<th style="width:15%" ng-if="vm.report_type ==3">Supplier</th>
+							<th style="width:8%" class="text-right">Lemon</th>
+							<th style="width:8%" class="text-right">Thar</th>
+							<th style="width:8%" class="text-right">Box</th>
+							<th style="width:8%" class="text-right">B.O.</th>
+							<th style="width:8%" class="text-right">Full</th>
+							<th style="width:8%" class="text-right">Half</th>
+							<th style="width:10%" class="text-right">Amount</th>
+							
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="rs in vm.rsList | limitTo:vm.NumberOfRows" ng-click="rs.setActive == true && vm.setSelectedRow(rs)" data-ng-class="rs.id === vm.idSelectedRow ? 'table-row-selected' : '';" hm-doubletap="rs.setActive == true && ( $root.super_admin || $root.menu_pages.enquiry_customer_lorry_invoice_detail.update_allowed  || $root.menu_pages.enquiry_supplier_lorry_invoice_detail.update_allowed ) && vm.doEdit(0)">
+
+							<td>
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.invoice_id }}</span>
+							    </div>
+							</td>
+
+							<td>
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.invoice_date | date:'dd/MM/yyyy' }}</span>
+							    </div>
+							</td>
+
+							<td>
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.lorry_no }}</span>
+							    </div>
+							</td>
+ 
+
+							<td>
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.agent_name }}</span>
+							    </div>
+							</td>
+
+							<td>
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.driver_name }}</span>
+							    </div>
+							</td>
+
+							<td ng-if="vm.report_type ==2">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.customer_name }}</span>
+							    </div>
+							</td>
+
+
+							<td ng-if="vm.report_type ==3">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.supplier_name }}</span>
+							    </div>
+							</td>
+
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.lemon }}</span>
+							    </div>
+							</td>
+
+							<td  class="text-right">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.thar }}</span>
+							    </div>
+							</td>
+
+							<td  class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.box }}</span>
+							    </div>
+							</td>
+
+							<td  class="text-right">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.bo }}</span>
+							    </div>
+							</td>
+
+							<td  class="text-right">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.full }}</span>
+							    </div>
+							</td>												
+
+							<td  class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ rs.half }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+									<span class="text-overflow-dynamic-ellipsis">{{ rs.total_amount }}</span>
+							    </div>
+							</td>
+
+						</tr>
+					</tbody>
+
+                   	<tfoot>
+                        <tr class="text-bold">
+                        
+                            <td class="text-right"  colspan="6">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">Total</span>
+							    </div>
+                            </td>
+
+                            <td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_lemon }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_thar }}</span>
+							    </div>
+							</td>
+
+ 							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_box }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_bo }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_full }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_half }}</span>
+							    </div>
+							</td>
+
+							<td class="text-right">
+								<div class="text-overflow-dynamic-container">
+							        <span class="text-overflow-dynamic-ellipsis">{{ vm.rsTotal.total_amount }}</span>
+							    </div>
+							</td>
+													
+                        </tr>
+                   	</tfoot>                   
+
+				</table>
+			</div>
+		</div>
+	</div>	
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="pull-right" style="padding-top:10px">
+					<ul uib-pagination boundary-links="true" max-size="3" total-items="vm.totalRecords" items-per-page="vm.NumberOfRows" ng-change="vm.pageChanged()" ng-model="vm.CurrentPageNumber" class="pagination-sm" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></ul>
+                </div>
+            </div>
+        </div>
+	</div>	
+</div>	

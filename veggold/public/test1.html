@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.4.4/jquery.min.js"></script>
+<body>
+<form action="upload" enctype="multipart/form-data" method="post">
+
+    Upload image:
+    <input id="image-file" type="file" name="file" />
+    <input type="submit" value="Upload" />
+
+    <script type="text/javascript">
+        $('#image-file').bind('change', function() {
+            alert('This file size is: ' + this.files[0].size/1024/1024 + "MB");
+        });
+    </script>
+
+</form>
+
+</body>
+</html>

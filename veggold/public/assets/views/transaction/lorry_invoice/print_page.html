@@ -1,0 +1,38 @@
+<div class="modal-header">
+    <h3 class="modal-title" id="modal-title">Lorry Invoice Bill Print</h3>
+</div>
+
+<div class="modal-body" id="modal-body">
+    <div class="panel-body">
+        <form role="form" autocomplete="false" class="form-horizontal">
+            <div class="panel-body">
+                 <div class="panel panel-white no-radius padding-10">
+                   <div class="form-group">
+                       <div class="col-md-12">
+                            <div class="radio radio-inline inline-radio-box-custom-div">
+                                <input type="radio" name="print_type" id="this_invoice_print" ng-value="1" ng-model="vm.postData.print_type" ng-change="vm.doBillTypeChange()">
+                                <label for="this_invoice_print" class="inline-radio-box-custom-label">This Invoice</label>
+                            </div>
+                        </div>
+                       <div class="col-md-12">
+                            <div class="radio radio-inline inline-radio-box-custom-div">
+                                <input type="radio" name="print_type" id="all_invoice_for_the_lorry_no" ng-value="2" ng-model="vm.postData.print_type" ng-change="vm.doBillTypeChange()">
+                                <label for="all_invoice_for_the_lorry_no" class="inline-radio-box-custom-label">All Invoice for the Lorry No</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-footer" style="border-color: #E8E8E8; padding: 10px 0px !important;">
+    <div class="col-sm-12">
+        <div class="pull-right">
+            <button class="btn btn-primary" type="button" ng-click="vm.doPrint()" id="btnSave">Ok</button>
+            <button class="btn btn-warning" type="button" ng-click="vm.doCancel()">Cancel</button>
+        </div>
+    </div>
+</div>
+
